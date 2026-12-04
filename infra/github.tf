@@ -5,7 +5,10 @@
 # the CI role is not allowed to edit these two roles (it could otherwise widen its own access).
 
 locals {
-  github_repo  = "heeyeon-yang/portfolio"
+  github_owner     = "heeyeon-yang"
+  github_owner_id  = "297947091"
+  github_repo_name = "portfolio"
+  github_repo_id   = "1439410643"
   account_id   = data.aws_caller_identity.current.account_id
   state_bucket = "portfolio-heeyeon-tfstate"
 }
@@ -30,10 +33,15 @@ data "aws_iam_policy_document" "github_trust" {
     }
 
     # Only workflows running on the main branch of this repo.
+    # This GitHub account sends the sub claim with immutable owner/repo IDs
+    # (owner@id/repo@id). The plain name form is kept in case that setting changes.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.github_repo}:ref:refs/heads/main"]
+      values = [
+        "repo:${local.github_owner}@${local.github_owner_id}/${local.github_repo_name}@${local.github_repo_id}:ref:refs/heads/main",
+        "repo:${local.github_owner}/${local.github_repo_name}:ref:refs/heads/main",
+      ]
     }
   }
 }

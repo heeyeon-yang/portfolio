@@ -20,3 +20,4 @@ infra/generated.tf
 infra/generated.tf.orig
 infra/terraform.tfvars
 infra/plan.txt
+oidc-debug.txt
