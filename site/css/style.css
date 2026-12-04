@@ -229,37 +229,58 @@ main { padding-top: var(--header-h); }
 [data-theme="dark"] .seg-indicator { background: #2a2a2f; box-shadow: none; }
 .lang-switch:is(:hover, :focus-visible) .seg-indicator { background: var(--accent-soft); box-shadow: none; }
 
-.theme-switch {
-  --track: hsl(45, 90%, 88%);
-  --knob: hsl(40, 95%, 55%);
+/* Theme toggle: sun <-> moon icon, hover fill grows from the pointer (--x/--y set in common.js) */
+.theme-btn {
+  --fill: hsl(48, 100%, 92%);
+  --on: hsl(44, 100%, 50%);
   position: relative;
-  width: 46px;
-  height: 26px;
-  padding: 0;
-  border-radius: 999px;
-  background: var(--track);
-  transition: background-color 0.4s var(--ease), box-shadow 0.2s;
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--text-2);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.theme-switch .knob {
+[data-theme="dark"] .theme-btn { --fill: hsl(215, 45%, 18%); --on: hsl(212, 95%, 74%); }
+.theme-btn::before {
+  content: "";
   position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 9px var(--knob);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  inset: 0;
+  z-index: -1;
+  background: var(--fill);
+  clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s;
+  will-change: clip-path;
 }
-.theme-switch:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px hsla(40, 95%, 55%, 0.2); }
-.theme-switch:hover .knob { transform: scale(1.08); }
+.theme-btn:is(:hover, :focus-visible)::before { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+.theme-btn:is(:hover, :focus-visible) { color: var(--on); }
 
-[data-theme="dark"] .theme-switch { --track: hsl(215, 45%, 18%); --knob: hsl(212, 95%, 74%); }
-[data-theme="dark"] .theme-switch .knob {
-  transform: translateX(20px);
-  box-shadow: inset 5px -4px 0 0 var(--knob);
+.theme-btn svg { width: 20px; height: 20px; overflow: visible; transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1); }
+.theme-btn .core { transition: r 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+.theme-btn .cut { transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+.theme-btn .rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.25s;
 }
-[data-theme="dark"] .theme-switch:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px hsla(212, 95%, 70%, 0.22); }
-[data-theme="dark"] .theme-switch:hover .knob { transform: translateX(20px) rotate(-15deg) scale(1.08); }
+[data-theme="dark"] .theme-btn svg { transform: rotate(40deg); }
+[data-theme="dark"] .theme-btn .core { r: 9px; }
+[data-theme="dark"] .theme-btn .cut { transform: translate(-9px, 5px); }
+[data-theme="dark"] .theme-btn .rays { opacity: 0; transform: scale(0.4); }
+.theme-btn:hover svg { transform: rotate(-15deg) scale(1.08); }
+[data-theme="dark"] .theme-btn:hover svg { transform: rotate(55deg) scale(1.08); }
+
+/* Theme change: the new theme is revealed by a circle that grows from the toggle (common.js) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+/* While the circle grows, colors switch at once so the new snapshot is not mid-fade. The toggle icon keeps its morph. */
+.theme-swap *:not(.theme-btn, .theme-btn *),
+.theme-swap *:not(.theme-btn, .theme-btn *)::before,
+.theme-swap *:not(.theme-btn, .theme-btn *)::after { transition: none !important; }
 
 @media (max-width: 720px) {
   .header-divider { margin: 0 6px; }
@@ -1547,3 +1568,311 @@ html:has(.built-banner) { scroll-padding-top: calc(var(--header-h) + var(--banne
 .project-body .detail-points li { font-size: 17px; line-height: 1.8; }
 .project-body .detail-points { gap: 10px; margin-top: 12px; }
 .project-body p + .detail-points { margin-top: 14px; }
+
+/* ==========================================================
+   Toss Face emoji
+   The Toss Face TTF is a Mac build (sbix bitmaps) that Windows browsers do not draw,
+   so each emoji is the PNG taken out of that font, in assets/emoji/.
+   ========================================================== */
+.toss {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  background: center / contain no-repeat;
+}
+
+.hero-greet::after {
+  display: inline-block;
+  margin-left: 0.3em;
+  content: "";
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.1em;
+  background: url("../assets/emoji/wave.png") center / contain no-repeat;
+  transform-origin: 70% 80%;
+}
+.hero.settled .hero-greet::after { animation: hand-wave 1.6s ease-in-out 0.3s 1; }
+.hero-greet:hover::after { animation: hand-wave 1.2s ease-in-out 1; }
+@keyframes hand-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.resume-cta h3::before {
+  content: "";
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.4em;
+  vertical-align: -0.1em;
+  background: url("../assets/emoji/page.png") center / contain no-repeat;
+}
+
+.empty-note::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.45em;
+  vertical-align: -0.15em;
+  background: url("../assets/emoji/search.png") center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-greet::after { animation: none !important; }
+}
+
+/* ==========================================================
+   Home intro (text-first hero, js/intro.js)
+   ========================================================== */
+.intro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(820px, calc(100svh - var(--header-h) - var(--banner-h)));
+  padding: 88px 0 72px;
+}
+.intro-hero { position: relative; }
+.intro-grid {
+  position: absolute;
+  z-index: -1;
+  top: -56px;
+  bottom: -64px;
+  left: 34%;
+  right: 0;
+  pointer-events: none;
+}
+.intro-grid::before,
+.intro-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: 48px 48px;
+  background-position: right bottom;
+}
+.intro-grid::before {
+  background-image: var(--cross-img);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%), linear-gradient(180deg, transparent, #000 30%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 35%), linear-gradient(180deg, transparent, #000 30%);
+  mask-composite: intersect;
+}
+/* Same green glow as the old landing (fx-crossGlow): crosses under the pointer turn accent green */
+.intro-grid::after {
+  background-image: var(--cross-img-glow);
+  -webkit-mask-image: radial-gradient(160px circle at var(--hx, -999px) var(--hy, -999px), #000, transparent 75%);
+  mask-image: radial-gradient(160px circle at var(--hx, -999px) var(--hy, -999px), #000, transparent 75%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.intro-grid.glow::after { opacity: 0.9; }
+.intro-greet {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+.intro-name {
+  margin-top: 10px;
+  font-family: var(--display);
+  font-size: clamp(48px, 7.4vw, 112px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.intro-title {
+  margin-top: clamp(24px, 2.4vw, 36px);
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+.intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.intro-cta { position: relative; }
+.fx-ctaFill .intro-cta:hover .cta-arrow svg { animation: arrow-loop 0.6s var(--ease); }
+
+.intro-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 28px 56px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.intro-stats-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.intro-stats dl { display: flex; gap: 40px; margin: 12px 0 0; }
+.intro-stats dt { font-size: 13px; color: var(--text-3); }
+.intro-stats dd {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Entrance: one short fade-up per row */
+.js :is(.intro-hero > *, .intro-meta) {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: intro-in 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+}
+@keyframes intro-in { to { opacity: 1; transform: none; } }
+
+.intro-greet::after {
+  display: inline-block;
+  margin-left: 0.3em;
+  content: "";
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.1em;
+  background: url("../assets/emoji/wave.png") center / contain no-repeat;
+  transform-origin: 70% 80%;
+  animation: hand-wave-soft 2.8s ease-in-out 0.9s infinite;
+}
+.intro-greet::after { width: 1.3em; height: 1.3em; margin-left: 0.25em; vertical-align: -0.28em; }
+@keyframes hand-wave-soft {
+  /* two even waves, then rest */
+  0%, 30%, 100% { transform: rotate(0); }
+  6%, 18% { transform: rotate(14deg); }
+  12%, 24% { transform: rotate(-4deg); }
+}
+
+@media (max-width: 720px) {
+  .intro { min-height: 0; padding: 72px 0 56px; }
+  .intro-meta { grid-template-columns: 1fr; justify-items: start; margin-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js :is(.intro-hero > *, .intro-meta) { opacity: 1; transform: none; animation: none; }
+  .intro-greet::after { animation: none !important; }
+}
+
+/* ==========================================================
+   About: replay the original landing (js/pages/about-replay.js)
+   ========================================================== */
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text-2);
+  transition: border-color 0.2s, color 0.2s;
+}
+.replay-btn:is(:hover, :focus-visible) { border-color: var(--text-3); color: var(--text); }
+.replay-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  transition: transform 0.3s var(--ease);
+}
+.replay-icon svg { width: 12px; height: 12px; margin-left: 2px; }
+.replay-btn:hover .replay-icon { transform: scale(1.1); }
+
+.hero.hero-replay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  background: var(--bg);
+}
+.hero-replay-x { position: absolute; top: 16px; right: 16px; z-index: 5; }
+html.replay-open { overflow: hidden; }
+
+/* ==========================================================
+   Intro emoji stage (js/intro.js): five emoji, a person or face in the middle,
+   the whole set changes by theme every few seconds.
+   ========================================================== */
+/* Right end sits between the last two crosses of the grid (48px pitch, aligned to the content edge) */
+.emoji-stage { display: flex; align-items: center; gap: 16px; justify-self: end; margin-right: 48px; }
+.emoji-slot { width: 50px; height: 50px; flex-shrink: 0; }
+.emoji-slot .toss { width: 100%; height: 100%; transform-origin: 50% 100%; transition: opacity 0.25s, transform 0.25s; }
+.emoji-slot .toss.out { opacity: 0; transform: translateY(8px) scale(0.6); }
+.emoji-slot .toss.pop { animation: slot-pop 0.55s cubic-bezier(0.34, 1.6, 0.64, 1) both; }
+@keyframes slot-pop {
+  from { opacity: 0; transform: translateY(-12px) scale(0.5); }
+  to { opacity: 1; transform: none; }
+}
+
+/* One-shot motions; js/intro.js plays one on a random emoji every couple of seconds and on hover */
+.toss.fx-hop { animation: fx-hop 0.62s cubic-bezier(0.3, 0.6, 0.35, 1); }
+.toss.fx-drift { animation: fx-drift 1.6s ease-in-out; }
+.toss.fx-bob { animation: fx-bob 1.2s ease-in-out; }
+.toss.fx-spin { animation: fx-spin 1s cubic-bezier(0.5, 0, 0.3, 1); }
+.toss.fx-flash { animation: fx-flash 0.6s ease-out; }
+.toss.fx-glow { animation: fx-glow 1.4s ease-in-out; }
+.toss.fx-type { animation: fx-type 0.8s linear; }
+.toss.fx-tilt { animation: fx-tilt 0.9s ease-in-out; }
+.toss.fx-launch { animation: fx-launch 1.1s cubic-bezier(0.5, 0, 0.3, 1); }
+.toss.fx-grow { animation: fx-grow 0.8s cubic-bezier(0.34, 1.5, 0.64, 1); }
+.toss.fx-pulse { animation: fx-pulse 0.9s ease-in-out; }
+.toss.fx-run { animation: fx-run 0.9s ease-in-out; }
+.toss.fx-scan { animation: fx-scan 1.2s ease-in-out; }
+.toss.fx-crawl { animation: fx-crawl 1s ease-in-out; }
+.toss.fx-shake { animation: fx-shake 0.6s ease-in-out; }
+.toss.fx-write { animation: fx-write 0.9s ease-in-out; }
+@keyframes fx-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  14% { transform: translateY(0) scale(1.1, 0.88); }
+  46% { transform: translateY(var(--hop, -12px)) scale(0.94, 1.07); }
+  78% { transform: translateY(0) scale(1.08, 0.92); }
+}
+@keyframes fx-drift { 0%, 100% { transform: translateX(0); } 35% { transform: translateX(7px); } 70% { transform: translateX(-5px); } }
+@keyframes fx-bob { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-6px) rotate(-8deg); } 75% { transform: translateY(1px) rotate(4deg); } }
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+@keyframes fx-flash { 0%, 100% { transform: scale(1); filter: none; } 35% { transform: scale(1.25); filter: brightness(1.25) drop-shadow(0 0 6px rgba(255, 200, 0, 0.6)); } 70% { transform: scale(0.95); } }
+@keyframes fx-type { 0%, 33%, 66%, 100% { transform: translateY(0); } 16%, 50%, 83% { transform: translateY(-3px); } }
+@keyframes fx-tilt { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-12deg); } 65% { transform: rotate(9deg); } }
+@keyframes fx-launch {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  15%, 25% { transform: translate(-1px, 1px) rotate(-3deg); }
+  20%, 30% { transform: translate(1px, -1px) rotate(3deg); }
+  60% { transform: translate(12px, -22px) scale(0.8); opacity: 0; }
+  61% { transform: translate(-8px, 10px) scale(0.8); opacity: 0; }
+}
+@keyframes fx-grow { 0%, 100% { transform: scaleY(1); } 30% { transform: scaleY(0.6); } 65% { transform: scaleY(1.15); } }
+@keyframes fx-glow {
+  0%, 100% { filter: none; }
+  25%, 60% { filter: brightness(1.15) drop-shadow(0 0 8px rgba(255, 200, 40, 0.85)); }
+  42% { filter: brightness(1.05) drop-shadow(0 0 4px rgba(255, 200, 40, 0.5)); }
+}
+@keyframes fx-run { 0%, 100% { transform: translate(0, 0); } 20%, 60% { transform: translate(3px, -4px) rotate(-4deg); } 40%, 80% { transform: translate(6px, 0) rotate(0); } 90% { transform: translate(2px, 0); } }
+@keyframes fx-scan { 0%, 100% { transform: translateX(0) rotate(0); } 30% { transform: translateX(-5px) rotate(-10deg); } 65% { transform: translateX(5px) rotate(10deg); } }
+@keyframes fx-crawl { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(3px) rotate(8deg); } 50% { transform: translateX(6px) rotate(-6deg); } 75% { transform: translateX(3px) rotate(6deg); } }
+@keyframes fx-shake { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+@keyframes fx-write { 0%, 100% { transform: rotate(0); } 15%, 45%, 75% { transform: rotate(-6deg) translateX(-2px); } 30%, 60%, 90% { transform: rotate(4deg) translateX(2px); } }
+@keyframes fx-pulse { 0%, 50%, 100% { transform: scale(1); } 25%, 75% { transform: scale(1.18); } }
+
+@media (max-width: 720px) {
+  .emoji-stage { justify-self: start; gap: 12px; margin-right: 0; }
+  .emoji-slot { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emoji-slot .toss.pop, .toss[class*="fx-"] { animation: none !important; }
+}
+
+/* Intro resume button: accent fill on hover, like the Projects button */
+.intro-actions .btn-outline.btn-fill:hover { color: var(--on-accent); border-color: var(--accent); }

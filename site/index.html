@@ -33,21 +33,36 @@
       </button>
     </div>
 
-    <section class="hero">
-      <div id="hero-stage" aria-hidden="true"></div>
-
-      <div class="hero-card">
-        <div class="hero-text">
-          <p class="hero-greet">Hello, I'm</p>
-          <h1 class="hero-name">Heeyeon Yang</h1>
-          <p class="hero-title">Cloud &amp; Infrastructure Engineer</p>
+    <section class="intro">
+      <div class="container intro-inner">
+        <div class="intro-hero">
+        <div class="intro-grid" aria-hidden="true"></div>
+        <p class="intro-greet" style="--i:0">Hello, I'm</p>
+        <h1 class="intro-name" style="--i:1">Heeyeon Yang</h1>
+        <p class="intro-title" style="--i:2">Cloud &amp; Infrastructure Engineer</p>
+        <div class="intro-actions" style="--i:3">
+          <a class="btn btn-primary btn-fill intro-cta" href="#projects">
+            <span class="cta-label">Projects</span>
+            <span class="cta-arrow" aria-hidden="true">
+              <svg class="right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <button class="btn btn-outline btn-fill" type="button" data-resume-download>
+            <span data-intro-resume>Resume</span>
+            <svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          </button>
         </div>
-        <a class="btn btn-primary btn-fill hero-cta" href="#projects">
-          <span class="cta-label">Projects</span>
-          <span class="cta-arrow" aria-hidden="true">
-            <svg class="right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-        </a>
+        </div>
+        <div class="intro-meta" style="--i:4">
+          <div class="intro-stats">
+            <p class="intro-stats-title"><span class="ops-dot" aria-hidden="true"></span><span data-i18n="ops.title"></span></p>
+            <dl>
+              <div><dt data-i18n="ops.visitors"></dt><dd data-intro-stat="visitors">–</dd></div>
+              <div><dt data-i18n="ops.downloads"></dt><dd data-intro-stat="downloads">–</dd></div>
+            </dl>
+          </div>
+          <div class="emoji-stage" id="emoji-stage" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
 
@@ -101,8 +116,6 @@
   <script src="js/common.js" defer></script>
   <script src="js/motion.js" defer></script>
   <script src="js/pages/home.js" defer></script>
-  <script src="js/vendor/matter.min.js" defer></script>
-  <script src="js/landing.js" defer></script>
-  <script src="js/marquee.js" defer></script>
+  <script src="js/intro.js" defer></script>
 </body>
 </html>

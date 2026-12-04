@@ -13,6 +13,9 @@ const ICONS = {
     '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z" fill="currentColor" fill-opacity=".18"/></svg>',
   sun:
     '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".25"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
+  // Sun <-> moon: core circle + a mask circle that cuts the crescent + rays (morph in style.css)
+  theme:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-mask"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="24" cy="0" r="6" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-mask)"/><path class="rays" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
   menu:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>',
   close:
@@ -62,9 +65,7 @@ function renderHeader() {
             <span class="seg" data-lang="en">ENG</span>
             <span class="seg" data-lang="ko">KOR</span>
           </button>
-          <button class="theme-switch" type="button" role="switch" data-i18n-label="a11y.theme">
-            <span class="knob" aria-hidden="true"></span>
-          </button>
+          <button class="theme-btn" type="button" role="switch" data-i18n-label="a11y.theme">${ICONS.theme}</button>
         </div>
       </div>
     </div>
@@ -95,12 +96,21 @@ function renderHeader() {
     }
   });
 
-  const themeBtn = el.querySelector(".theme-switch");
+  const themeBtn = el.querySelector(".theme-btn");
   const syncTheme = () => themeBtn.setAttribute("aria-checked", document.documentElement.dataset.theme === "dark");
   themeBtn.addEventListener("click", () => {
-    toggleTheme();
-    syncTheme();
+    withThemeTransition(() => {
+      toggleTheme();
+      syncTheme();
+    }, themeBtn);
   });
+  const trackPointer = (e) => {
+    const r = themeBtn.getBoundingClientRect();
+    themeBtn.style.setProperty("--x", e.clientX - r.left + "px");
+    themeBtn.style.setProperty("--y", e.clientY - r.top + "px");
+  };
+  themeBtn.addEventListener("pointerenter", trackPointer);
+  themeBtn.addEventListener("pointermove", trackPointer);
   syncTheme();
 
   el.querySelector(".lang-switch").addEventListener("click", () => {
@@ -128,6 +138,28 @@ function updateLangLabel() {
 }
 
 /* ---------- Theme ---------- */
+
+// Reveal the new theme with a circle that grows from the toggle (View Transitions API).
+// Browsers without it, and reduced-motion users, get an instant switch.
+function withThemeTransition(apply, el) {
+  const root = document.documentElement;
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+  const r = el.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.classList.add("theme-swap");
+  const vt = document.startViewTransition(apply);
+  vt.ready
+    .then(() =>
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 600, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
+      )
+    )
+    .catch(() => {});
+  vt.finished.finally(() => root.classList.remove("theme-swap"));
+}
 
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -401,6 +433,7 @@ function resumeHTML() {
 async function downloadResume(btn) {
   if (btn.disabled) return;
   const label = btn.querySelector("span");
+  const original = label.textContent;
   btn.disabled = true;
   btn.setAttribute("aria-busy", "true");
   try {
@@ -412,7 +445,7 @@ async function downloadResume(btn) {
     window.location.assign(url);
   } catch (e) {
     label.textContent = t("resume.error");
-    setTimeout(() => { label.textContent = t("resume.btn"); }, 3000);
+    setTimeout(() => { label.textContent = original; }, 3000);
   } finally {
     btn.disabled = false;
     btn.removeAttribute("aria-busy");

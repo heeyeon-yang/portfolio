@@ -1,5 +1,8 @@
 
-(function () {
+// Physics intro (card drop, icon burst, tidy into rows).
+// Used by the About page replay (js/pages/about-replay.js): initLanding() runs it on the .hero on the page
+// and returns { destroy } to stop it. data-intro="calm" on the .hero gives the quiet version instead.
+window.initLanding = function () {
   const ICON_RATIO = 0.15;
   const ICON_MIN = 44;
   const ICON_MAX = 112;
@@ -38,6 +41,18 @@
     prometheus: "Prometheus",
   };
 
+  // "calm": the card fades up into place and the icons settle into their rows one by one.
+  // "physics": the original drop, bounce and icon burst (all of that code is kept below).
+  let INTRO = "physics";
+  const CALM = {
+    cardRise: 18,
+    cardTime: 700,
+    iconsAfter: 250,
+    iconRise: 14,
+    iconTime: 600,
+    iconStagger: 35,
+  };
+
   const START_DELAY = 150;
   const FALL_TIME = 700;
   const RISE_AFTER = 1300;
@@ -70,11 +85,13 @@
   const stage = document.getElementById("hero-stage");
   const cardEl = document.querySelector(".hero-card");
   const textEl = cardEl && cardEl.querySelector(".hero-text");
-  if (!hero || !stage || !cardEl || !textEl) return;
+  if (!hero || !stage || !cardEl || !textEl) return null;
+  if (hero.dataset.intro) INTRO = hero.dataset.intro;
+  let destroyed = false;
 
   if (typeof Matter === "undefined") {
     hero.classList.add("ready", "landed", "settled");
-    return;
+    return null;
   }
 
   const { Engine, Bodies, Body, Composite, Constraint, Sleeping, Vector } = Matter;
@@ -462,6 +479,47 @@
     });
   }
 
+  function calmIntro() {
+    phase = "rise";
+    tidied = true;
+    card.x = W / 2;
+    const home = homeY();
+    card.y = home + CALM.cardRise;
+    cardEl.style.opacity = "0";
+    render();
+    hero.classList.add("ready", "landed");
+
+    tweenY(
+      home,
+      CALM.cardTime,
+      easeOut,
+      () => {
+        cardEl.style.opacity = "";
+        phase = "done";
+        hero.classList.add("settled");
+      },
+      (t) => (cardEl.style.opacity = String(easeOut(t)))
+    );
+
+    const layout = stackLayout();
+    const order = stackItems(false).map((it) => it.name);
+    icons.forEach(({ el, name }) => {
+      const slot = stackSlot(name, layout);
+      const scale = layout.size / iconPx;
+      el.style.transition = "none";
+      el.style.opacity = "0";
+      el.style.transform = `translate(${slot.x - iconPx / 2}px, ${slot.y - iconPx / 2 + CALM.iconRise}px) rotate(0rad) scale(${scale})`;
+      el.classList.add("live");
+    });
+    stage.getBoundingClientRect();
+    icons.forEach(({ el, name }) => {
+      const delay = CALM.iconsAfter + Math.max(order.indexOf(name), 0) * CALM.iconStagger;
+      el.style.transition = `transform ${CALM.iconTime}ms var(--ease) ${delay}ms, opacity ${CALM.iconTime}ms ease ${delay}ms`;
+      applySlot(el, name, layout);
+    });
+    hero.classList.add("stacked");
+  }
+
   function skipToEnd() {
     card.x = W / 2;
     card.y = homeY();
@@ -599,22 +657,34 @@
   document.addEventListener("langchange", () => requestAnimationFrame(refit));
 
   function start() {
+    if (destroyed) return;
     measure();
     lastWidth = window.innerWidth;
     buildWalls();
     buildIcons();
 
     if (reduceMotion) skipToEnd();
+    else if (INTRO === "calm") setTimeout(calmIntro, START_DELAY);
     else setTimeout(drop, START_DELAY);
 
     new IntersectionObserver(([entry]) => (entry.isIntersecting ? play() : pause())).observe(hero);
     render();
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  const boot = () =>
     requestAnimationFrame(() => {
       const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
       Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1500))]).then(start);
     });
-  });
-})();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  return {
+    destroy() {
+      destroyed = true;
+      pause();
+      release();
+      Engine.clear(engine);
+    },
+  };
+};
