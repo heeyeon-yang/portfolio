@@ -1,0 +1,22 @@
+# AWS inventory dump (contains account details)
+crc-inventory.txt
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan
+infra/tfplan
+infra/build/
+infra/crash.log
+# one-off import files; they hold resource IDs with the account number
+infra/imports.tf
+infra/generated.tf
+infra/generated.tf.orig
+infra/terraform.tfvars
+infra/plan.txt
