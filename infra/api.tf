@@ -6,7 +6,7 @@ resource "aws_apigatewayv2_api" "stats" {
     allow_credentials = false
     allow_headers     = ["content-type"]
     allow_methods     = ["GET", "POST"]
-    allow_origins     = ["https://heeyeon-yang.cloud"]
+    allow_origins     = ["https://heeyeon-yang.cloud", "https://www.heeyeon-yang.cloud"]
     max_age           = 300
   }
 }

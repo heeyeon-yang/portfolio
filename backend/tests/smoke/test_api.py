@@ -12,7 +12,8 @@ import pytest
 pytestmark = pytest.mark.smoke
 
 API_URL = os.environ.get("API_URL", "").rstrip("/")
-ORIGIN = os.environ.get("SITE_ORIGIN", "https://heeyeon-yang.cloud")
+ORIGIN = "https://heeyeon-yang.cloud"
+ORIGINS = [ORIGIN, "https://www.heeyeon-yang.cloud"]
 
 
 @pytest.fixture(autouse=True)
@@ -27,22 +28,24 @@ def request(method, path, headers=None):
         return resp.status, {k.lower(): v for k, v in resp.headers.items()}, resp.read()
 
 
-def test_get_visitors_returns_counts():
-    status, headers, body = request("GET", "/visitors", {"Origin": ORIGIN})
+@pytest.mark.parametrize("origin", ORIGINS)
+def test_get_visitors_returns_counts(origin):
+    status, headers, body = request("GET", "/visitors", {"Origin": origin})
     data = json.loads(body)
 
     assert status == 200
     assert isinstance(data["visitors"], int)
     assert isinstance(data["downloads"], int)
-    assert headers.get("access-control-allow-origin") == ORIGIN
+    assert headers.get("access-control-allow-origin") == origin
 
 
+@pytest.mark.parametrize("origin", ORIGINS)
 @pytest.mark.parametrize("path", ["/visitors", "/resume"])
-def test_cors_preflight_allows_site(path):
+def test_cors_preflight_allows_site(path, origin):
     status, headers, _ = request(
         "OPTIONS",
         path,
-        {"Origin": ORIGIN, "Access-Control-Request-Method": "POST"},
+        {"Origin": origin, "Access-Control-Request-Method": "POST"},
     )
     assert status in (200, 204)
-    assert headers.get("access-control-allow-origin") == ORIGIN
+    assert headers.get("access-control-allow-origin") == origin
