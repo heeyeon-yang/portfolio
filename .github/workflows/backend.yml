@@ -71,7 +71,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
-      - run: pip install pytest
+      # conftest.py imports boto3 and moto, so the smoke job needs the same packages
+      - run: pip install -r requirements-dev.txt
       - run: pytest -m smoke -v
         env:
           API_URL: ${{ vars.API_URL }}
