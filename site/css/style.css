@@ -1807,7 +1807,7 @@ html.replay-open { overflow: hidden; }
    the whole set changes by theme every few seconds.
    ========================================================== */
 /* Right end sits between the last two crosses of the grid (48px pitch, aligned to the content edge) */
-.emoji-stage { display: flex; align-items: center; gap: 16px; justify-self: end; margin-right: 48px; }
+.emoji-stage { display: flex; align-items: center; gap: 16px; justify-self: end; margin-right: 24px; }
 .emoji-slot { width: 50px; height: 50px; flex-shrink: 0; }
 .emoji-slot .toss { width: 100%; height: 100%; transform-origin: 50% 100%; transition: opacity 0.25s, transform 0.25s; }
 .emoji-slot .toss.out { opacity: 0; transform: translateY(8px) scale(0.6); }
