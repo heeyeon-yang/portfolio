@@ -7,8 +7,8 @@
   const THEMES = [
     // hobbies
     { center: "running-t1", around: [["coffee", "tilt"], ["otter", "bob"], ["books", "hop"], ["shamrock", "spin"]] },
-    // cloud work (+ a sunset city for color)
-    { center: "woman-office-t1", around: [["laptop", "type"], ["cloud", "drift"], ["city-sunset", "bob"], ["globe", "spin"]] },
+    // cloud work (+ a night sky for color)
+    { center: "woman-office-t1", around: [["laptop", "type"], ["cloud", "drift"], ["night-sky", "bob"], ["globe", "spin"]] },
     // monitoring & debugging
     { center: "monocle", around: [["bar-chart", "grow"], ["search", "scan"], ["bug", "crawl"], ["key-lock", "shake"]] },
     // learning & growth
