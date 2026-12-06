@@ -1643,7 +1643,7 @@ html:has(.built-banner) { scroll-padding-top: calc(var(--header-h) + var(--banne
   z-index: -1;
   top: -56px;
   bottom: -64px;
-  left: 34%;
+  left: calc(34% + 144px); /* three crosses further right */
   right: 0;
   pointer-events: none;
 }
@@ -1874,5 +1874,6 @@ html.replay-open { overflow: hidden; }
   .emoji-slot .toss.pop, .toss[class*="fx-"] { animation: none !important; }
 }
 
-/* Intro resume button: accent fill on hover, like the Projects button */
-.intro-actions .btn-outline.btn-fill:hover { color: var(--on-accent); border-color: var(--accent); }
+/* Intro resume button: same hover as the resume section's Download PDF button
+   (green circle grows from the pointer, white text) */
+.intro-resume:hover { color: var(--bg); border-color: var(--accent); }
