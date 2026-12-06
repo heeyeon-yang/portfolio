@@ -1898,3 +1898,9 @@ html.replay-open { overflow: hidden; }
 /* Intro resume button: same hover as the resume section's Download PDF button
    (green circle grows from the pointer, white text) */
 .intro-resume:hover { color: var(--bg); border-color: var(--accent); }
+
+/* Mobile: hide the cross grid and the emoji set so the intro stays text-only */
+@media (max-width: 720px) {
+  .intro-grid,
+  .emoji-stage { display: none; }
+}
