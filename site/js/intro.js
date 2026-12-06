@@ -107,6 +107,20 @@
     intro.addEventListener("pointerleave", () => grid.classList.remove("glow"));
   }
 
+  // Intro heading in the current language.
+  const HEADING = {
+    en: { greet: "Hello, I'm", name: "Heeyeon Yang", title: "Cloud &amp; Infrastructure Engineer" },
+    // Korean reads "안녕하세요 / 클라우드 & 인프라 엔지니어 / 양희연입니다" (title above the name, order set in CSS)
+    ko: { greet: "안녕하세요", name: '<span class="intro-name-accent">양희연</span>입니다', title: "클라우드 &amp; 인프라 엔지니어" },
+  };
+  function setHeading() {
+    const h = HEADING[getLang()] || HEADING.en;
+    const set = (sel, html) => document.querySelectorAll(sel).forEach((el) => (el.innerHTML = html));
+    set(".intro-greet", h.greet);
+    set(".intro-name", h.name);
+    set(".intro-title", h.title);
+  }
+
   function setResumeLabel() {
     document.querySelectorAll("[data-intro-resume]").forEach((el) => {
       el.textContent = RESUME[getLang()] || RESUME.en;
@@ -120,12 +134,14 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    setHeading();
     renderStage();
     crossGlow();
     setResumeLabel();
     fetchVisitors("GET").catch(() => {}).finally(showStats);
   });
   document.addEventListener("langchange", setResumeLabel);
+  document.addEventListener("langchange", setHeading);
   // The resume button updates stats.downloads after a download.
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-resume-download]")) setTimeout(showStats, 1500);
