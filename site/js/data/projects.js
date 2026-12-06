@@ -255,8 +255,8 @@ const PROJECTS = [
       {
         heading: { en: "Overview", ko: "개요" },
         body: {
-          en: "QuizLab turns uploaded lecture notes in PDF form into practice questions using generative AI. It is based on QLAB, a learning service I planned in university that won a startup competition award, rebuilt on AWS with the focus on infrastructure design. All infrastructure is defined in Terraform, and the design avoids a NAT Gateway to keep costs down while making sure no request is lost.",
-          ko: "QuizLab은 강의 자료 PDF를 올리면 생성형 AI가 연습 문제를 만들어 주는 서비스입니다. 대학 시절 기획해 창업 공모전에서 수상한 학습 서비스 QLAB을 바탕으로, 인프라 설계와 구축에 초점을 맞춰 AWS에 다시 구현했습니다. 모든 인프라를 Terraform으로 정의했고, NAT Gateway 없이 비용을 줄이면서도 요청이 유실되지 않도록 구성했습니다.",
+          en: "QuizLab turns uploaded lecture notes in PDF form into practice questions using generative AI. It builds on a learning service idea I planned in university, which won an award at a startup competition, and implements it myself on AWS with the focus on infrastructure design. All infrastructure is defined in Terraform, and the design avoids a NAT Gateway to keep costs down while making sure no request is lost.",
+          ko: "QuizLab은 강의 자료 PDF를 올리면 생성형 AI가 연습 문제를 만들어 주는 서비스입니다. 대학 시절 기획해 창업 공모전에서 장려상을 받은 학습 서비스 아이디어를 바탕으로, 인프라 설계와 구축에 초점을 맞춰 AWS에 직접 구현했습니다. 모든 인프라를 Terraform으로 정의했고, NAT Gateway 없이 비용을 줄이면서도 요청이 유실되지 않도록 구성했습니다.",
         },
       },
       {
