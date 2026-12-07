@@ -384,8 +384,23 @@ function expItemHTML(e) {
         <span class="exp-period">${pick(e.period)}</span>
       </div>
       ${e.desc ? `<p class="exp-desc">${pick(e.desc)}</p>` : ""}
+      ${e.projects ? expProjectsHTML(e.projects) : ""}
     </li>
   `;
+}
+
+function expProjectsHTML(items) {
+  const chips = items
+    .map((item) => {
+      if (typeof item === "string") {
+        const p = PROJECTS.find((x) => x.id === item && !x.draft);
+        return p ? `<a class="tag" href="${projectURL(p)}">${pick(p.title)}</a>` : "";
+      }
+      return `<span class="tag">${pick(item.title)}</span>`;
+    })
+    .join("");
+  const label = pick({ en: "Projects in the program", ko: "과정 중 프로젝트" });
+  return `<div class="exp-projects"><span class="exp-projects-label">${label}</span><div class="tags">${chips}</div></div>`;
 }
 
 function skillsHTML() {
