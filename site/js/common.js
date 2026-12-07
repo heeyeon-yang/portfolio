@@ -373,7 +373,8 @@ function sideItemHTML(p) {
   return `<a class="side-item reveal" href="${projectURL(p)}">${inner}</a>`;
 }
 
-function expItemHTML(e) {
+function expItemHTML(e, opts) {
+  const compact = typeof opts === "object" && opts.compact;
   return `
     <li class="exp-item reveal">
       <div class="exp-top">
@@ -384,7 +385,7 @@ function expItemHTML(e) {
         <span class="exp-period">${pick(e.period)}</span>
       </div>
       ${e.desc ? `<p class="exp-desc">${pick(e.desc)}</p>` : ""}
-      ${e.projects ? expProjectsHTML(e.projects) : ""}
+      ${e.projects && !compact ? expProjectsHTML(e.projects) : ""}
     </li>
   `;
 }
@@ -394,7 +395,7 @@ function expProjectsHTML(items) {
     .map((item) => {
       if (typeof item === "string") {
         const p = PROJECTS.find((x) => x.id === item && !x.draft);
-        return p ? `<a class="tag" href="${projectURL(p)}">${pick(p.title)}</a>` : "";
+        return p ? `<a class="tag tag-link" href="${projectURL(p)}"><span>${pick(p.title)}</span>${ICONS.arrowRight}</a>` : "";
       }
       return `<span class="tag">${pick(item.title)}</span>`;
     })

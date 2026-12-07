@@ -8,7 +8,7 @@ function renderPage() {
 
   document.getElementById("featured-experience").innerHTML = EXPERIENCE
     .filter((e) => e.featured)
-    .map(expItemHTML)
+    .map((e) => expItemHTML(e, { compact: true }))
     .join("");
 
   document.getElementById("skills-certs").innerHTML = skillsHTML() + certsHTML();
