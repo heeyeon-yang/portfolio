@@ -404,12 +404,30 @@ function expProjectsHTML(items) {
   return `<div class="exp-projects"><span class="exp-projects-label">${label}</span><div class="tags">${chips}</div></div>`;
 }
 
+// Skill tags are tinted with each tool's brand color.
+const SKILL_COLORS = {
+  AWS: "#FF9900", EC2: "#ED7100", S3: "#7AA116", VPC: "#8C4FFF", IAM: "#DD344C", RDS: "#C925D1",
+  EKS: "#ED7100", Lambda: "#ED7100", CloudWatch: "#E7157B",
+  Terraform: "#7B42BC", "GitHub Actions": "#2088FF", ArgoCD: "#EF7B4D",
+  Docker: "#2496ED", Kubernetes: "#326CE5",
+  Python: "#3776AB", Bash: "#4EAA25", SQL: "#00758F",
+};
+
+function skillTagsHTML(items) {
+  return `<div class="tags">${items
+    .map((name) => {
+      const c = SKILL_COLORS[name];
+      return `<span class="tag skill-tag"${c ? ` style="--c:${c}"` : ""}>${name}</span>`;
+    })
+    .join("")}</div>`;
+}
+
 function skillsHTML() {
   return SKILLS.map(
     (g) => `
       <div class="skill-row reveal">
         <span class="skill-label">${pick(g.label)}</span>
-        ${tagsHTML(g.items)}
+        ${skillTagsHTML(g.items)}
       </div>
     `
   ).join("");
