@@ -3,13 +3,18 @@ const EXPERIENCE = [
   {
     featured: true,
     roleFirst: true,
-    role: { en: "Cloud Engineering Program, Infrastructure Track", ko: "KT Cloud 클라우드 엔지니어링(인프라) 전문가과정" },
-    org: { en: "KT Cloud TECH UP", ko: "KT Cloud TECH UP 부트캠프" },
+    role: { en: "kt cloud Cloud Infrastructure Program", ko: "kt cloud 클라우드 인프라 과정" },
+    org: "kt cloud TECH UP",
     period: { en: "2026.08 – Present", ko: "2026.08 – 진행 중" },
-    desc: {
-      en: "A program on designing, building, and operating cloud infrastructure. Team projects run in stages, covering high availability, hybrid cloud, security, monitoring, and automation with Terraform.",
-      ko: "클라우드 인프라의 설계, 구축, 운영을 다루는 과정입니다. 고가용성, 하이브리드 클라우드, 보안, 모니터링, Terraform 기반 자동화를 주제로 단계별 팀 프로젝트를 진행합니다.",
-    },
+    desc: { en: "Team projects and a hackathon", ko: "팀 프로젝트 및 해커톤 수행" },
+    // Project ids link to project.html and take their titles from projects.js,
+    // so renamed projects update here automatically. Use { title } for a project
+    // that has no page yet.
+    projects: [
+      "ha-failover",
+      "hackathon-monitoring",
+      { title: { en: "Hybrid Cloud Infrastructure for Privacy-Preserving Analytics", ko: "하이브리드 클라우드 기반 개인정보 보호 분석 인프라 구축" } },
+    ],
   },
   {
     featured: true,
