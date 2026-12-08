@@ -384,7 +384,7 @@ function expItemHTML(e, opts) {
         </div>
         <span class="exp-period">${pick(e.period)}</span>
       </div>
-      ${e.desc ? `<p class="exp-desc">${pick(e.desc)}</p>` : ""}
+      ${(compact && e.summary) || e.desc ? `<p class="exp-desc">${pick(compact && e.summary ? e.summary : e.desc)}</p>` : ""}
       ${e.sections && !compact ? `<dl class="exp-sections">${e.sections.map((x) => `<dt>${pick(x.label)}</dt><dd>${pick(x.text)}</dd>`).join("")}</dl>` : ""}
       ${e.projects && !compact ? expProjectsHTML(e.projects) : ""}
     </li>

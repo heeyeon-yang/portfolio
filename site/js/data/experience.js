@@ -26,6 +26,11 @@ const EXPERIENCE = [
       en: "EFUB is a club where frontend, backend, and UX/UI members work together to build web services. I joined as a member in my first year and served as an executive in my second, managing projects for three teams and running the design track seminars.",
       ko: "EFUB은 프론트엔드, 백엔드, UX/UI 파트가 협업해 웹 서비스를 개발하는 동아리입니다. 1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
     },
+    // Home page shows summary instead of desc.
+    summary: {
+      en: "EFUB is a club where frontend, backend, and UX/UI members work together to build web services. As an executive managing three teams, I set up a feasibility review with development leads at the wireframe stage. Design changes per team dropped from 5 to 8 in the previous cohort to fewer than one.",
+      ko: "EFUB은 프론트엔드, 백엔드, UX/UI 파트가 협업해 웹 서비스를 개발하는 동아리입니다. 임원으로 3개 팀의 프로젝트를 관리하며, 와이어프레임 단계에서 개발 리드와 구현 가능 여부를 먼저 검토하는 자리를 만들었습니다. 그 결과 팀당 디자인 수정이 이전 기수 5~8건에서 1건 미만으로 줄었습니다.",
+    },
     sections: [
       {
         label: { en: "Problem", ko: "문제" },
