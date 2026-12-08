@@ -900,10 +900,11 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 .exp-sections dt {
   align-self: start;
   margin-top: 1px;
-  padding: 5px 9px;
-  border: 1px solid var(--text-3);
+  padding: 5px 10px;
   border-radius: 99px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
   font-size: 13px;
+  font-weight: 600;
   line-height: 1;
   text-align: center;
   color: var(--text-2);
