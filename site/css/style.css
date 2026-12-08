@@ -823,17 +823,16 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .tag {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1;
-  color: var(--text);
-  background: var(--bg-subtle);
+  color: var(--text-2);
   border: 1px solid var(--line);
-  padding: 7px 11px;
+  padding: 6px 9px;
   border-radius: 99px;
   transition: border-color 0.2s, color 0.2s;
 }
 .tag:hover { border-color: var(--text-3); color: var(--text); }
-.project-card .tag:hover { border-color: var(--line); color: var(--text); }
+.project-card .tag:hover { border-color: var(--line); color: var(--text-2); }
 
 /* ==========================================================
    Side projects
@@ -900,21 +899,21 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 }
 .exp-sections dt {
   align-self: start;
-  margin-top: 2px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: var(--accent-soft);
+  margin-top: 1px;
+  padding: 5px 9px;
+  border: 1px solid var(--text-3);
+  border-radius: 99px;
   font-size: 13px;
-  font-weight: 650;
   line-height: 1;
   text-align: center;
-  color: var(--accent-text);
+  color: var(--text-2);
   white-space: nowrap;
 }
 .exp-sections dd { margin: 0; font-size: 16px; color: var(--text-2); }
 .exp-projects { margin-top: 12px; }
-.exp-projects-label { font-size: 15px; font-weight: 600; color: var(--text-2); }
+.exp-projects-label { font-size: 14px; color: var(--text-3); }
 .exp-projects .tags { margin-top: 8px; }
+.exp-projects .tag { font-size: 14px; border-color: var(--text-3); }
 .tag-link {
   display: inline-flex;
   align-items: center;
@@ -922,7 +921,7 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
   color: var(--text);
   transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
-.tag-link svg { width: 13px; height: 13px; color: var(--text-2); transition: transform 0.2s var(--ease), color 0.2s; }
+.tag-link svg { width: 12px; height: 12px; color: var(--text-3); transition: transform 0.2s var(--ease), color 0.2s; }
 .tag-link:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
