@@ -26,18 +26,36 @@ const EXPERIENCE = [
       en: "EFUB is a club where frontend, backend, and UX/UI members work as one team to build web services. I joined as a member in my first year and served as an executive in my second, managing projects for three teams and running the design track seminars.",
       ko: "EFUB는 프론트엔드, 백엔드, UX/UI 파트가 한 팀이 되어 웹 서비스를 개발하는 동아리입니다. 1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
     },
-    bullets: {
-      en: [
-        "As a member, I was the only designer on a team of eight to nine developers, and screens that were hard to build only surfaced once development had started, so change requests piled up late.",
-        "As an executive, I set up a review with the development leads at the wireframe stage to check feasibility first, and used weekly sprint reviews to adjust schedules during development. Design changes per team dropped from 5 to 8 in the previous cohort to fewer than one, and the next cohort kept the process.",
-        "In the design track seminars, I ran hands-on sessions on leaving screen specs with Dev Mode annotations and on running usability tests.",
-      ],
-      ko: [
-        "부원일 때, 개발자 8~9명에 디자이너 1명인 팀에서 구현이 어려운 화면이 개발 도중에야 드러나 수정 요청이 몰렸습니다.",
-        "임원이 된 뒤에는 와이어프레임 단계에서 개발 리드와 구현 가능 여부를 먼저 검토하는 자리를 만들고, 개발 중에는 주간 스프린트 리뷰로 일정을 조정했습니다. 그 결과 팀당 디자인 수정이 이전 기수 5~8건에서 1건 미만으로 줄었고, 이 방식은 다음 기수에도 이어졌습니다.",
-        "디자인 파트 세미나에서는 Dev Mode 주석으로 화면 명세를 남기는 방법과 사용성 테스트를 실습으로 진행했습니다.",
-      ],
-    },
+    sections: [
+      {
+        label: { en: "Problem", ko: "문제" },
+        text: {
+          en: "When I joined as a design member, each team had eight to nine developers and one designer. Screens that were hard to build only surfaced during development, so change requests piled up on the single designer near the deadline.",
+          ko: "디자인 파트 부원으로 참여했을 때, 한 팀은 개발자 8~9명과 디자이너 1명이었습니다. 구현이 어려운 화면이 개발 도중에야 드러나면서, 일정 막바지에 디자이너 한 명에게 수정 요청이 몰렸습니다.",
+        },
+      },
+      {
+        label: { en: "Fix", ko: "해결" },
+        text: {
+          en: "As an executive, I set up a review with the development leads to check feasibility as soon as wireframes were ready. Change requests during development went to a single Notion board with a priority, and requests after the change deadline moved to the next sprint.",
+          ko: "임원이 된 뒤에는 와이어프레임이 나오면 개발 리드와 구현 가능 여부를 먼저 검토하는 자리를 만들었습니다. 개발 중 수정 요청은 노션 보드 한 곳에 우선순위와 함께 남기게 했고, 변경 마감일 이후의 요청은 다음 스프린트로 넘겼습니다.",
+        },
+      },
+      {
+        label: { en: "Result", ko: "결과" },
+        text: {
+          en: "Design changes per team dropped from 5 to 8 in the previous cohort to fewer than one, and the next cohort kept the process.",
+          ko: "팀당 디자인 수정이 이전 기수 5~8건에서 1건 미만으로 줄었고, 이 방식은 다음 기수에도 이어졌습니다.",
+        },
+      },
+      {
+        label: { en: "Seminar", ko: "세미나" },
+        text: {
+          en: "Since most members were working with developers for the first time, the design track seminars covered leaving screen specs with Dev Mode annotations and running usability tests, as hands-on sessions.",
+          ko: "부원 대부분이 개발자와 처음 협업하는 만큼, 디자인 파트 세미나에서는 Dev Mode 주석으로 화면 명세를 남기는 방법과 사용성 테스트를 실습으로 진행했습니다.",
+        },
+      },
+    ],
   },
   {
     featured: false,

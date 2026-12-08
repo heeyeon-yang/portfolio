@@ -890,9 +890,26 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 #education .exp-role { margin-top: 4px; font-size: 16px; color: var(--text-2); }
 .exp-period { padding-right: 4px; font-size: 15px; color: var(--text-3); flex-shrink: 0; }
 .exp-desc { margin-top: 8px; font-size: 16px; color: var(--text-2); }
-.exp-bullets { margin-top: 10px; padding-left: 18px; list-style: disc; font-size: 15px; color: var(--text-2); }
-.exp-bullets li { margin-top: 6px; }
-.exp-bullets li::marker { color: var(--text-3); }
+.exp-sections {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  row-gap: 12px;
+  margin-top: 16px;
+}
+.exp-sections dt {
+  align-self: start;
+  margin-top: 1px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.exp-sections dd { margin: 0; font-size: 15px; color: var(--text-2); }
 .exp-projects { margin-top: 12px; }
 .exp-projects-label { font-size: 14px; color: var(--text-3); }
 .exp-projects .tags { margin-top: 8px; }
