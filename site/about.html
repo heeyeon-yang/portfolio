@@ -25,8 +25,31 @@
       <div class="container">
         <div class="page-head">
           <h1 class="page-title" data-i18n="about.title"></h1>
-          <p class="about-placeholder" data-i18n="about.placeholder"></p>
+          <div class="about-intro" id="about-intro"></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about-hobbies">
+      <div class="container">
+        <div class="rail-head">
+          <h2 class="split-title" id="hobbies-title"></h2>
+          <div class="rail-arrows">
+            <button type="button" class="rail-arrow" data-rail="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="rail-arrow" data-rail="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="hobby-rail" id="hobby-rail">
+          <div class="hobby-track" id="hobby-track"></div>
+        </div>
+        <div class="hobby-panel" id="hobby-panel" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about-writing">
+      <div class="container">
+        <h2 class="split-title" id="writing-title"></h2>
+        <div class="writing" id="writing"></div>
       </div>
     </section>
   </main>
@@ -36,6 +59,7 @@
   <script src="js/data/experience.js" defer></script>
   <script src="js/common.js" defer></script>
   <script src="js/motion.js" defer></script>
-  <script src="js/pages/about-replay.js" defer></script>
+  <script src="js/data/about.js" defer></script>
+  <script src="js/pages/about.js" defer></script>
 </body>
 </html>

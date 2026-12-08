@@ -614,6 +614,8 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 }
 .page-intro { margin-top: 16px; color: var(--text-2); max-width: 600px; font-size: 18px; }
 .page-head { padding-top: 72px; }
+.section:has(> .container > .page-head) { padding-top: 0; }
+.section:has(> .container > .page-head) .page-head { padding-top: 64px; }
 
 .split {
   display: grid;
@@ -1968,4 +1970,171 @@ html.replay-open { overflow: hidden; }
 [data-theme="dark"] .skill-tag:hover {
   color: color-mix(in srgb, var(--c) 62%, #fff);
   background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+
+/* ==========================================================
+   About: intro, hobby cards, writing (js/pages/about.js)
+   ========================================================== */
+.about-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 36px;
+}
+.about-avatar { width: 64px; height: 64px; flex-shrink: 0; margin-top: 4px; }
+.about-avatar.is-photo { border-radius: 50%; object-fit: cover; }
+.about-lede { max-width: none; font-size: 17.5px; color: var(--text-2); line-height: 1.75; }
+.about-lede p + p { margin-top: 18px; }
+.todo { color: var(--text-3); font-style: italic; }
+
+.about-section { padding-top: 104px; }
+.about-section .split-title { margin-bottom: 32px; }
+
+/* Card rail: stays inside the content width, loops (js/pages/about.js) */
+.rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.about-section .rail-head .split-title { margin-bottom: 0; }
+.rail-arrows { display: flex; gap: 8px; }
+.rail-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text-2);
+  transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+}
+.rail-arrow svg { width: 18px; height: 18px; }
+.rail-arrow:not(:disabled):hover { border-color: var(--text-3); color: var(--text); }
+.rail-arrow:disabled { opacity: 0.35; cursor: default; }
+.hobby-rail {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 18px 0 8px;
+  cursor: grab;
+}
+.hobby-rail::-webkit-scrollbar { display: none; }
+.hobby-rail.is-dragging { cursor: grabbing; user-select: none; }
+.hobby-rail.is-dragging .hobby-card { pointer-events: none; }
+.hobby-track { display: flex; gap: 18px; width: max-content; }
+
+.hobby-card {
+  position: relative;
+  width: 440px;
+  height: 275px;
+  flex-shrink: 0;
+  text-align: left;
+  border-radius: var(--radius);
+}
+.hobby-sheet,
+.hobby-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+/* The sheet behind the cover: shows when the cover lifts, like pulling a card out */
+.hobby-sheet {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+.hobby-face {
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  background-color: var(--tone, #55555a);
+  background-image:
+    linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.55)),
+    radial-gradient(120% 90% at 85% 0%, rgba(255, 255, 255, 0.28), transparent 60%);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow);
+  transform-origin: 0% 100%;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.hobby-card.has-image .hobby-face {
+  background-image: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.6)), var(--img);
+}
+.hobby-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+}
+.hobby-card:is(:hover, :focus-visible) .hobby-face,
+.hobby-card.is-open .hobby-face {
+  transform: translate(8px, -12px) rotate(2deg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+.hobby-card:focus-visible { outline: none; }
+.hobby-card:focus-visible .hobby-face { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Detail panel opens under the rail */
+.hobby-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s var(--ease), opacity 0.3s, margin-top 0.5s var(--ease);
+}
+.hobby-panel.is-open { grid-template-rows: 1fr; opacity: 1; margin-top: 16px; }
+.hobby-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+.hobby-panel-body { padding: 24px 28px; max-width: 640px; color: var(--text-2); }
+.hobby-panel-title { font-size: 18px; font-weight: 650; color: var(--text); margin-bottom: 6px; }
+.hobby-panel-close { margin: 12px 12px 0 0; flex-shrink: 0; }
+.hobby-stat { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
+.hobby-stat-value { font-size: 28px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.hobby-stat-label { font-size: 14px; color: var(--text-3); }
+.hobby-list { margin-top: 12px; font-size: 15.5px; }
+.hobby-list li { padding: 5px 0; border-top: 1px solid var(--line); }
+.hobby-list li:first-child { border-top: 0; }
+
+/* Writing */
+.post-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.post-legend li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.post-tag-desc { color: var(--text-3); }
+.post-tag {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.post-tag[data-tag="notes"] { background: color-mix(in srgb, #3b6fd8 14%, transparent); color: #3b6fd8; }
+[data-theme="dark"] .post-tag[data-tag="notes"] { color: #8fb0ff; }
+.post-tag[data-tag="troubleshooting"] { background: var(--accent-soft); color: var(--accent-text); }
+.post-tag[data-tag="retro"] { background: color-mix(in srgb, var(--point) 14%, transparent); color: var(--point); }
+.post-list { border-top: 1px solid var(--line); }
+.post-empty { padding: 24px 0; color: var(--text-3); }
+.post-item a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.post-title { flex: 1; font-weight: 550; transition: color 0.2s; }
+.post-item a:hover .post-title { color: var(--accent-text); }
+.post-date { font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+  .about-intro { flex-direction: column; gap: 14px; }
+  .about-avatar { width: 52px; height: 52px; }
+  .about-section { padding-top: 80px; }
+  .hobby-card { width: 300px; height: 190px; }
+  .section:has(> .container > .page-head) .page-head { padding-top: 40px; }
+  .hobby-panel-body { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hobby-face, .hobby-panel { transition: none; }
 }

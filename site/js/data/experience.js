@@ -13,7 +13,7 @@ const EXPERIENCE = [
     projects: [
       "ha-failover",
       "hackathon-monitoring",
-      { title: { en: "Hybrid Cloud Infrastructure for Privacy-Preserving Analytics", ko: "하이브리드 클라우드 기반 개인정보 보호 분석 인프라 구축" } },
+      "hybrid-privacy",
     ],
   },
   {
