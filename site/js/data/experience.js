@@ -23,22 +23,22 @@ const EXPERIENCE = [
     org: { en: "Ewha Womans University", ko: "이화여자대학교" },
     period: "2024.03 – 2025.12",
     desc: {
-      en: "EFUB is a development club with frontend, backend, and UX/UI tracks. I joined as a member in my first year and served as an executive in my second, managing projects for three teams and running the design track seminars.",
-      ko: "EFUB은 프론트, 백, UX/UI 파트 개발 동아리입니다. 1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
+      en: "EFUB is a club where frontend, backend, and UX/UI members work together to build web services. I joined as a member in my first year and served as an executive in my second, managing projects for three teams and running the design track seminars.",
+      ko: "EFUB은 프론트엔드, 백엔드, UX/UI 파트가 협업해 웹 서비스를 개발하는 동아리입니다. 1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
     },
     sections: [
       {
         label: { en: "Problem", ko: "문제" },
         text: {
-          en: "When I joined as a design member, each team had eight to nine developers and one designer. Screens that were hard to build only surfaced during development, so change requests piled up on the single designer near the deadline.",
-          ko: "디자인 파트 부원으로 참여했을 때, 한 팀은 개발자 8~9명과 디자이너 1명이었습니다. 구현이 어려운 화면이 개발 도중에야 드러나면서, 일정 막바지에 디자이너 한 명에게 수정 요청이 몰렸습니다.",
+          en: "When I joined as a design member, each team had eight to nine developers and one designer. Feasibility was only checked after development started, so the designer kept revising screens throughout development.",
+          ko: "디자인 파트 부원으로 참여했을 때, 한 팀은 개발자 8~9명과 디자이너 1명이었습니다. 구현 가능 여부를 개발이 시작된 뒤에야 확인하다 보니, 디자이너는 개발 기간 내내 수정을 거듭해야 했습니다.",
         },
       },
       {
         label: { en: "Fix", ko: "해결" },
         text: {
-          en: "As an executive, I set up a review with the development leads to check feasibility as soon as wireframes were ready. Change requests during development went to a single Notion board with a priority, and requests after the change deadline moved to the next sprint.",
-          ko: "임원이 된 뒤에는 와이어프레임이 나오면 개발 리드와 구현 가능 여부를 먼저 검토하는 자리를 만들었습니다. 개발 중 수정 요청은 노션 보드 한 곳에 우선순위와 함께 남기게 했고, 변경 마감일 이후의 요청은 다음 스프린트로 넘겼습니다.",
+          en: "Building on that experience, as an executive I set up a review with the development leads to check feasibility as soon as wireframes were ready. Change requests during development went to a single Notion board with a priority, and requests after the change deadline moved to the next sprint.",
+          ko: "이 경험을 바탕으로, 임원으로 활동할 때는 와이어프레임이 나오면 개발 리드와 구현 가능 여부를 먼저 검토하는 자리를 만들었습니다. 개발 중 수정 요청은 노션 보드 한 곳에 우선순위와 함께 남기게 했고, 변경 마감일 이후의 요청은 다음 스프린트로 넘기도록 했습니다.",
         },
       },
       {
