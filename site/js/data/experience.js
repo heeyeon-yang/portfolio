@@ -69,8 +69,8 @@ const EXPERIENCE = [
     org: "UX Design & Research Lab",
     period: "2024.07",
     desc: {
-      en: "As an undergraduate researcher on \"Development and Application of Big Data-Based Personalized Adequate Intake Assessment Technology\" (a national R&D project funded by the Ministry of Food and Drug Safety), I worked on feature definition and user experience design. I organized ideas using smartwatches, phones, and earphones into features, and turned them into service requirements through personas and user scenarios. I then designed the design system and wireframes.",
-      ko: "빅데이터 기반 개인 맞춤 적정 섭취 평가 기술 개발·적용(식품의약품안전처 국가 R&D 과제)에 학부연구생으로 참여해 기능 정의와 사용자 경험 설계를 맡았습니다. 스마트워치, 휴대폰, 이어폰을 활용하는 아이디어를 기능 단위로 정리하고, 페르소나와 사용자 시나리오로 서비스 요구사항을 구체화했습니다. 이후 디자인 시스템과 와이어프레임을 설계했습니다.",
+      en: "As an undergraduate researcher on \"Development and Application of Big Data-Based Personalized Adequate Intake Assessment Technology\" (a national R&D project funded by the Ministry of Food and Drug Safety), I worked on feature definition and user experience design. I organized ideas using smartwatches, phones, and AI into features, and turned them into service requirements through personas and user scenarios. I then designed the design system and wireframes.",
+      ko: "빅데이터 기반 개인 맞춤 적정 섭취 평가 기술 개발·적용(식품의약품안전처 국가 R&D 과제)에 학부연구생으로 참여해 기능 정의와 사용자 경험 설계를 맡았습니다. 스마트워치, 휴대폰과 AI를 활용하는 아이디어를 기능 단위로 정리하고, 페르소나와 사용자 시나리오로 서비스 요구사항을 구체화했습니다. 이후 디자인 시스템과 와이어프레임을 설계했습니다.",
     },
   },
 ];
