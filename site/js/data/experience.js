@@ -57,7 +57,7 @@ const EXPERIENCE = [
         label: { en: "Seminar", ko: "세미나" },
         text: {
           en: "Since most members were working with developers for the first time, the design track seminars covered writing screen specs, usability testing, and communicating with developers. In the year-end review, members said the collaboration went smoothly even though it was their first time working with developers.",
-          ko: "부원 대부분이 개발자와 처음 협업하는 만큼, 디자인 파트 세미나에는 화면 명세 작성, 사용성 테스트, 개발자와의 소통 방법을 포함했습니다. 연말 활동 평가에서는 \"개발자와 처음 하는 협업임에도 수월하게 진행할 수 있었다\"는 피드백을 받았습니다.",
+          ko: "부원 대부분이 개발자와 처음 협업하는 만큼, 디자인 파트 세미나에는 화면 명세 작성, 사용성 테스트, 개발자와의 소통 방법을 포함했습니다. 연말 활동 평가에서는 \"개발자와 처음 하는 협업임에도 수월하게 진행할 수 있었다\"라는 피드백을 받았습니다.",
         },
       },
     ],
