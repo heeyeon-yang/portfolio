@@ -899,7 +899,7 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 }
 .exp-sections dt {
   align-self: start;
-  margin-top: 1px;
+  margin-top: 4px;
   padding: 5px 10px;
   border-radius: 99px;
   background: color-mix(in srgb, var(--text) 7%, transparent);
