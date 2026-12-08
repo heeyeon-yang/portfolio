@@ -19,12 +19,24 @@ const EXPERIENCE = [
   {
     featured: true,
     roleFirst: true,
-    role: { en: "EFUB Team Lead", ko: "EFUB 팀 리드" },
-    org: { en: "Ewha Womans University Web Development Club", ko: "이화여자대학교 웹 개발 동아리" },
+    role: { en: "Executive Member, EFUB Web Development Club", ko: "웹 개발 동아리 EFUB 임원" },
+    org: { en: "Ewha Womans University", ko: "이화여자대학교" },
     period: "2024.03 – 2025.12",
     desc: {
-      en: "Acted as the link between designers and developers across three concurrent projects of 8 to 9 members each, and wrote the shared handoff guide for terms and specifications. Reviewed designs for feasibility before development so issues were caught early.",
-      ko: "팀별 8~9명 규모로 동시에 진행된 프로젝트 3개에서 디자이너와 개발자 사이의 소통을 맡아, 용어와 명세를 통일한 공용 핸드오프 가이드를 작성했습니다. 개발 전에 디자인의 구현 가능성을 검토해 문제를 초기에 바로잡았습니다.",
+      en: "EFUB is a club where frontend, backend, and UX/UI members work as one team to build web services. I joined as a member in my first year and served as an executive in my second, managing projects for three teams and running the design track seminars.",
+      ko: "EFUB는 프론트엔드, 백엔드, UX/UI 파트가 한 팀이 되어 웹 서비스를 개발하는 동아리입니다. 1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
+    },
+    bullets: {
+      en: [
+        "As a member, I was the only designer on a team of eight to nine developers, and screens that were hard to build only surfaced once development had started, so change requests piled up late.",
+        "As an executive, I set up a review with the development leads at the wireframe stage to check feasibility first, and used weekly sprint reviews to adjust schedules during development. Design changes per team dropped from 5 to 8 in the previous cohort to fewer than one, and the next cohort kept the process.",
+        "In the design track seminars, I ran hands-on sessions on leaving screen specs with Dev Mode annotations and on running usability tests.",
+      ],
+      ko: [
+        "부원일 때, 개발자 8~9명에 디자이너 1명인 팀에서 구현이 어려운 화면이 개발 도중에야 드러나 수정 요청이 몰렸습니다.",
+        "임원이 된 뒤에는 와이어프레임 단계에서 개발 리드와 구현 가능 여부를 먼저 검토하는 자리를 만들고, 개발 중에는 주간 스프린트 리뷰로 일정을 조정했습니다. 그 결과 팀당 디자인 수정이 이전 기수 5~8건에서 1건 미만으로 줄었고, 이 방식은 다음 기수에도 이어졌습니다.",
+        "디자인 파트 세미나에서는 Dev Mode 주석으로 화면 명세를 남기는 방법과 사용성 테스트를 실습으로 진행했습니다.",
+      ],
     },
   },
   {
