@@ -23,8 +23,8 @@ const EXPERIENCE = [
     org: { en: "Ewha Womans University", ko: "이화여자대학교" },
     period: "2024.03 – 2025.12",
     desc: {
-      en: "EFUB is a club where frontend, backend, and UX/UI members work as one team to build web services. I joined as a member in my first year and served as an executive in my second, managing projects for three teams and running the design track seminars.",
-      ko: "EFUB는 프론트엔드, 백엔드, UX/UI 파트가 한 팀이 되어 웹 서비스를 개발하는 동아리입니다. 1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
+      en: "EFUB is a development club with frontend, backend, and UX/UI tracks. I joined as a member in my first year and served as an executive in my second, managing projects for three teams and running the design track seminars.",
+      ko: "EFUB은 프론트, 백, UX/UI 파트 개발 동아리입니다. 1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
     },
     sections: [
       {
