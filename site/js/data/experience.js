@@ -30,29 +30,29 @@ const EXPERIENCE = [
       {
         label: { en: "Problem", ko: "문제" },
         text: {
-          en: "When I joined as a design member, each team had eight to nine developers and one designer. Feasibility was only checked after development started, so the designer kept revising screens throughout development.",
-          ko: "디자인 파트 부원으로 참여했을 때, 한 팀은 개발자 8~9명과 디자이너 1명이었습니다. 구현 가능 여부를 개발이 시작된 뒤에야 확인하다 보니, 디자이너는 개발 기간 내내 수정을 거듭해야 했습니다.",
+          en: "As a design member, feasibility was only checked after development started, so I kept revising designs throughout development.",
+          ko: "디자인 파트 부원으로 활동할 당시에는 구현 가능 여부를 개발이 시작된 뒤에야 확인해서, 개발 기간 내내 디자인 수정을 거듭해야 했습니다.",
         },
       },
       {
         label: { en: "Fix", ko: "해결" },
         text: {
-          en: "Building on that experience, as an executive I set up a review with the development leads to check feasibility as soon as wireframes were ready. Change requests during development went to a single Notion board with a priority, and requests after the change deadline moved to the next sprint.",
-          ko: "이 경험을 바탕으로, 임원으로 활동할 때는 와이어프레임이 나오면 개발 리드와 구현 가능 여부를 먼저 검토하는 자리를 만들었습니다. 개발 중 수정 요청은 노션 보드 한 곳에 우선순위와 함께 남기게 했고, 변경 마감일 이후의 요청은 다음 스프린트로 넘기도록 했습니다.",
+          en: "Building on that experience, as an executive I set up a review with the development leads to check feasibility as soon as wireframes were ready. Change requests during development were logged on a Notion board with a priority, and requests after the deadline moved to the next sprint.",
+          ko: "이 경험을 토대로, 임원으로 활동하는 동안 와이어프레임이 나오면 개발 리드와 구현 가능 여부를 먼저 검토하는 자리를 만들었습니다. 개발 중 수정 요청은 우선순위와 함께 노션 보드에 남기게 했고, 마감일 이후의 요청은 다음 스프린트로 넘기도록 했습니다.",
         },
       },
       {
         label: { en: "Result", ko: "결과" },
         text: {
-          en: "Design changes per team dropped from 5 to 8 in the previous cohort to fewer than one, and the next cohort kept the process.",
-          ko: "팀당 디자인 수정이 이전 기수 5~8건에서 1건 미만으로 줄었고, 이 방식은 다음 기수에도 이어졌습니다.",
+          en: "Design changes per team dropped from 5 to 8 in the previous cohort to fewer than one.",
+          ko: "팀당 디자인 수정이 이전 기수 5~8건에서 1건 미만으로 줄었습니다.",
         },
       },
       {
         label: { en: "Seminar", ko: "세미나" },
         text: {
-          en: "Since most members were working with developers for the first time, the design track seminars covered leaving screen specs with Dev Mode annotations and running usability tests, as hands-on sessions.",
-          ko: "부원 대부분이 개발자와 처음 협업하는 만큼, 디자인 파트 세미나에서는 Dev Mode 주석으로 화면 명세를 남기는 방법과 사용성 테스트를 실습으로 진행했습니다.",
+          en: "Since most members were working with developers for the first time, the design track seminars covered writing screen specs, usability testing, and communicating with developers. In the year-end review, members said the collaboration went smoothly even though it was their first time working with developers.",
+          ko: "부원 대부분이 개발자와 처음 협업하는 만큼, 디자인 파트 세미나에는 화면 명세 작성, 사용성 테스트, 개발자와의 소통 방법을 포함했습니다. 연말 활동 평가에서는 \"개발자와 처음 하는 협업임에도 수월하게 진행할 수 있었다\"는 피드백을 받았습니다.",
         },
       },
     ],
