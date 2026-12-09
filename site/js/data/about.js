@@ -12,7 +12,7 @@ const ABOUT = {
   hobbies: [
     {
       key: "gym",
-      image: null,
+      image: "assets/hobbies/gym.jpg",
       tone: "#0ab68b",
       title: { en: "Gym", ko: "운동" },
       body: {
