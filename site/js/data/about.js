@@ -4,7 +4,18 @@
 const ABOUT = {
   // Intro: one entry per paragraph. DRAFT from Jade's notes; rewrite freely.
   intro: [
-    { en: "Introduction coming soon.", ko: "소개 글을 준비하고 있습니다." },
+    {
+      en: "While studying UX design, I became more interested in the structure a screen runs on than in designing the screen itself, so I started studying infrastructure. The convenience users feel can also be solved with technology, and since I like finding the cause of a problem in the structure, solving things with technology felt like a better fit for me than design. I studied for certifications and built personal projects, and I'm now designing and running infrastructure as part of a team in the kt cloud Cloud Infrastructure Program.",
+      ko: "UX 디자인을 전공하던 중, 화면을 설계하는 일보다 그 화면이 어떤 구조 위에서 돌아가는지에 더 관심이 생겨 인프라 공부를 시작했습니다. 사용자가 느끼는 편의성은 기술로도 해결할 수 있고, 문제의 원인을 구조에서 찾는 걸 좋아하는 저에게는 디자인보다 기술로 해결하는 일이 더 잘 맞는다고 생각했습니다. 자격증을 취득하며 개인 프로젝트로 공부했고, 지금은 kt cloud 클라우드 인프라 과정에서 팀 단위로 인프라를 설계하고 운영하고 있습니다.",
+    },
+    {
+      en: "I use AI for writing and reviewing code in projects, and for repetitive tasks day to day. I try different tools and approaches in each project to find a better way of working. To use AI well, I think you have to be able to check whether its output is correct and efficient. So I verify AI output against the official documentation before using it, and I keep studying fundamentals like networking and operating systems.",
+      ko: "프로젝트에서는 코드 작성과 리뷰에, 일상에서는 반복되는 일을 처리하는 데 AI를 활용합니다. 프로젝트마다 다른 도구와 방법을 써 보며 더 나은 방식을 찾고 있습니다. AI를 잘 쓰려면 그 결과가 맞는지, 효율적인지 검증할 수 있어야 한다고 생각합니다. 그래서 AI가 만든 결과는 공식 문서로 확인한 뒤에 쓰고, 네트워크와 운영체제 같은 기본기 공부도 이어가고 있습니다.",
+    },
+    {
+      en: "I like making plans and keeping routines. At the same time, I'm learning to enjoy the unexpected so I don't get too tied to the plan.",
+      ko: "계획을 세우고 루틴을 지키는 것을 좋아합니다. 다만 계획에 너무 얽매이지 않도록, 예상하지 못한 변화도 즐기는 법을 배우고 있습니다.",
+    },
   ],
 
   // Hobby cards. `image`: cover image path, 16:10 (e.g. 1600x1000), fills the card. Until then `tone` colors a gradient.
