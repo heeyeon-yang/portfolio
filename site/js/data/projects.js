@@ -305,6 +305,8 @@ const PROJECTS = [
     },
     tags: [],
     stack: [],
+    tint: "#dd344c",
+    flow: ["mysql", { icon: "argocd", label: "Argo Workflows" }, "s3", "macie", "athena"],
     diagram: null,
   },
   {
