@@ -276,7 +276,10 @@ function renderModal() {
 
 function openBuiltModal() {
   renderModal();
-  ensureModal().showModal();
+  const modal = ensureModal();
+  modal.showModal();
+  // Flow icons start hidden until revealed; the scroll observer never sees the modal.
+  requestAnimationFrame(() => modal.querySelectorAll(".reveal-flow").forEach((el) => el.classList.add("in")));
   refreshOpsPanel();
 }
 

@@ -305,7 +305,7 @@ const PROJECTS = [
       {
         heading: { en: "Overview", ko: "개요" },
         body: {
-          en: "QuizLab turns uploaded lecture notes in PDF form into practice questions using generative AI. It is based on a learning service idea I planned in university, which received an honorable mention at a startup competition. I implemented it on AWS with a focus on infrastructure design. All infrastructure is defined in Terraform, and the design avoids a NAT Gateway to keep costs down while making sure no request is lost.",
+          en: "QuizLab turns uploaded lecture notes in PDF form into practice questions using generative AI. It is based on a learning service idea I planned in university, which won an award at a startup competition. I implemented it on AWS with a focus on infrastructure design. All infrastructure is defined in Terraform, and the design avoids a NAT Gateway to keep costs down while making sure no request is lost.",
           ko: "QuizLab은 강의 자료 PDF를 올리면 생성형 AI가 연습 문제를 만들어 주는 서비스입니다. 대학 시절 기획해 창업 공모전에서 장려상을 받은 학습 서비스 아이디어를 바탕으로, 인프라 설계와 구축에 초점을 맞춰 AWS에 구현했습니다. 모든 인프라를 Terraform으로 정의했고, NAT Gateway 없이 비용을 줄이면서도 요청이 유실되지 않도록 구성했습니다.",
         },
       },
@@ -574,7 +574,7 @@ const PROJECTS = [
     thumbFill: true,
     title: { en: "Cloud Resume Challenge", ko: "클라우드 포트폴리오 챌린지" },
     summary: {
-      en: "Built this portfolio site on AWS, from static hosting to automated deployment.",
+      en: "I built this portfolio site on AWS, from static hosting to automated deployment.",
       ko: "이 포트폴리오 사이트를 AWS에 구축한 챌린지로, 정적 호스팅부터 배포 자동화까지 마쳤습니다.",
     },
     meta: {
@@ -596,28 +596,28 @@ const PROJECTS = [
         intro: true,
         heading: { en: "Overview", ko: "소개" },
         body: {
-          en: "I built this portfolio site by following the steps of Forrest Brazeal's Cloud Resume Challenge. Putting a resume website on AWS, I practiced hosting, DNS, a serverless API, infrastructure as code, and CI/CD.",
+          en: "I built this portfolio site by following the steps of the Cloud Resume Challenge, created by Forrest Brazeal. Along the way, I worked hands-on with hosting, DNS, a serverless API, infrastructure as code, and CI/CD on AWS.",
           ko: "Forrest Brazeal의 Cloud Resume Challenge 단계에 따라 해당 포트폴리오 사이트를 만들었습니다. 이력서 웹사이트를 AWS에 올리면서 호스팅, DNS, 서버리스 API, 코드형 인프라, CI/CD를 실습해 보았습니다.",
         },
       },
       {
         heading: { en: "Hosting", ko: "호스팅" },
         body: {
-          en: "The S3 bucket is private and can only be reached through CloudFront. The domain is on Route 53, with an ACM certificate for HTTPS.",
+          en: "The S3 bucket is private and can be accessed only through CloudFront. The domain is managed in Route 53, and HTTPS uses an ACM certificate.",
           ko: "S3 버킷은 비공개로 두고 CloudFront를 통해서만 접근하게 했습니다. 도메인은 Route 53으로, HTTPS 인증서는 ACM으로 연결했습니다.",
         },
       },
       {
         heading: { en: "Backend", ko: "백엔드" },
         body: {
-          en: "Visit and download counts go through an API built with API Gateway, Lambda, and DynamoDB. The resume PDF stays in a private bucket and is downloaded through a link that expires after five minutes.",
+          en: "I built an API with API Gateway, Lambda, and DynamoDB to store visit and download counts. The resume PDF is kept in a private bucket and downloaded through a link that expires after five minutes.",
           ko: "방문 수와 다운로드 수를 저장하는 API를 API Gateway, Lambda, DynamoDB로 만들었습니다. 이력서 PDF는 비공개 버킷에 두고, 5분 동안만 유효한 링크로 내려받게 했습니다.",
         },
       },
       {
         heading: { en: "Deployment", ko: "배포" },
         body: {
-          en: "Resources first made in the console were moved into Terraform. On every push to main, GitHub Actions runs the tests and deploys, using AWS credentials from OIDC.",
+          en: "I moved the resources I first created in the console into Terraform. On every push to main, GitHub Actions runs the tests and deploys the changes, using AWS credentials obtained through OIDC.",
           ko: "콘솔에서 만든 리소스는 Terraform으로 옮겼습니다. main에 푸시하면 GitHub Actions가 테스트와 배포를 진행하고, AWS 권한은 OIDC로 받습니다.",
         },
       },
