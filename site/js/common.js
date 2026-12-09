@@ -263,7 +263,6 @@ function renderModal() {
         </div>
       </div>
       ${intro.length ? `<div class="modal-sections modal-intro">${intro.map(sectionHTML).join("")}</div>` : `<div class="modal-sections modal-intro"><p>${pick(p.summary)}</p></div>`}
-      ${thumbHTML(p.diagram, p.stack, p.flow, p.tint)}
       ${opsPanelHTML()}
       <div class="modal-sections">
         ${points.length ? `<div><h3>${t("project.highlights")}</h3><ul class="detail-points">${points.map((x) => `<li>${x}</li>`).join("")}</ul></div>` : ""}
@@ -278,8 +277,6 @@ function openBuiltModal() {
   renderModal();
   const modal = ensureModal();
   modal.showModal();
-  // Flow icons start hidden until revealed; the scroll observer never sees the modal.
-  requestAnimationFrame(() => modal.querySelectorAll(".reveal-flow").forEach((el) => el.classList.add("in")));
   refreshOpsPanel();
 }
 
