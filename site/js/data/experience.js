@@ -84,7 +84,7 @@ const EDUCATION = [
       en: "B.S. in Content Convergence, B.E. in Software (Double Major)",
       ko: "융합콘텐츠학사, 소프트웨어공학사 (복수전공)",
     },
-    desc: { en: "GPA 4.15 / 4.5", ko: "학점 4.15 / 4.5" },
+    desc: { en: "GPA 4.15 / 4.5 (Major 4.3)", ko: "학점 4.15 / 4.5 (전공 4.3)" },
     period: "2022.03 – 2026.02",
   },
 ];
