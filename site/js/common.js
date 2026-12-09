@@ -254,7 +254,7 @@ function renderModal() {
     <div class="modal-inner">
       <div class="modal-head">
         <div>
-          <p class="detail-kind">How I built</p>
+          <p class="detail-kind">How I built this</p>
           <h2>${pick(p.title)}</h2>
         </div>
         <div class="modal-actions">
@@ -421,7 +421,7 @@ function expProjectsHTML(items) {
       return `<span class="tag">${pick(item.title)}</span>`;
     })
     .join("");
-  const label = pick({ en: "Projects in the program", ko: "과정 중 프로젝트" });
+  const label = pick({ en: "Projects from this program", ko: "과정 중 프로젝트" });
   return `<div class="exp-projects"><span class="exp-projects-label">${label}</span><div class="tags">${chips}</div></div>`;
 }
 

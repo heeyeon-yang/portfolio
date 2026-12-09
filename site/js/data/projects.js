@@ -13,11 +13,11 @@ const PROJECTS = [
     topics: ["kubernetes", "availability"],
     year: "2026",
     title: {
-      en: "Failure Recovery on EKS Multi-AZ",
+      en: "Failure Recovery Testing on EKS Multi-AZ",
       ko: "EKS Multi-AZ 장애 복구 검증",
     },
     summary: {
-      en: "Set up the Kubernetes deployment and HTTPS entry path so the service survives failures on EKS, then broke pods, nodes, and a whole zone to confirm recovery within 60 seconds.",
+      en: "I configured the Kubernetes deployment and the HTTPS entry path so the service on EKS could withstand failures. I then took down pods, nodes, and an entire Availability Zone and confirmed that the service recovered within 60 seconds.",
       ko: "EKS에서 서비스가 장애를 견디도록 Kubernetes 배포 설정과 HTTPS 접속 경로를 구성하고, 파드, 노드, 가용 영역 장애를 일으켜 60초 안에 복구되는 것을 확인했습니다.",
     },
     meta: {
@@ -28,7 +28,7 @@ const PROJECTS = [
     points: {
       en: [
         "Recovered on the remaining nodes within 60 seconds after node and zone failures",
-        "No pod restarts during the database failover, after splitting liveness and readiness checks",
+        "Zero pod restarts during the database failover, with liveness and readiness checks separated",
         "HTTPS entry path built with Route 53, ACM, and ALB",
       ],
       ko: [
@@ -50,9 +50,9 @@ const PROJECTS = [
         body: { en: "", ko: "" },
         list: {
           en: [
-            "ALB with a NodePort. An NLB works at L4 and can't redirect HTTP to HTTPS, and the AWS Load Balancer Controller needed its own install and IAM setup. I put ingress-nginx on a NodePort behind the ALB.",
-            "TLS ends at the ALB. ACM issues and renews the certificate, so the cluster holds no certificates.",
-            "Split health checks. A database outage hits every node the same way, so an ALB check on the database would drop all nodes at once. The ALB checks nodes through /healthz, and the readinessProbe checks the database through /health.",
+            "ALB with a NodePort. An NLB works at L4 and can't redirect HTTP to HTTPS, and the AWS Load Balancer Controller needed its own install and IAM setup. So I exposed ingress-nginx through a NodePort behind the ALB.",
+            "TLS terminates at the ALB. ACM issues and renews the certificate, so the cluster holds no certificates.",
+            "Split health checks. A database outage affects every node in the same way, so if the ALB checked the database, it would mark all nodes unhealthy at once. The ALB checks nodes through /healthz, and the readinessProbe checks the database through /health.",
           ],
           ko: [
             "ALB와 NodePort: NLB는 L4라 HTTP를 HTTPS로 리다이렉트할 수 없고, AWS Load Balancer Controller는 별도 설치와 IAM 구성이 필요했습니다. ALB 뒤에 ingress-nginx를 NodePort로 연결했습니다.",
@@ -83,7 +83,7 @@ const PROJECTS = [
         figure: "assets/diagrams/ha-failover-ingress.png",
       },
       {
-        heading: { en: "Kubernetes: deployment settings for availability", ko: "Kubernetes: 고가용성 배포 설정" },
+        heading: { en: "Kubernetes: deployment settings for high availability", ko: "Kubernetes: 고가용성 배포 설정" },
         body: {
           en: "The manifests are split into app.yaml, ingress.yaml, hpa.yaml, and pdb.yaml.",
           ko: "매니페스트는 app.yaml, ingress.yaml, hpa.yaml, pdb.yaml로 나눠 관리했습니다.",
@@ -138,7 +138,7 @@ const PROJECTS = [
         body: { en: "", ko: "" },
         list: {
           en: [
-            "ingress-nginx reached end of maintenance in March 2026, so the next step is a Gateway API controller or the AWS Load Balancer Controller. With the AWS Load Balancer Controller, the ALB targets pod IPs directly and the NodePort hop goes away.",
+            "ingress-nginx reached end of maintenance in March 2026, so I plan to move to a Gateway API controller or the AWS Load Balancer Controller. With the AWS Load Balancer Controller, the ALB targets pod IPs directly and the NodePort hop goes away.",
             "Shorter health check intervals and thresholds on the target group would cut recovery time after a node failure.",
           ],
           ko: [
@@ -171,7 +171,7 @@ const PROJECTS = [
       en: [
         "No data lost (600 records during forced pod kills, 300 during a redeploy)",
         "28 tests in CI",
-        "Bottleneck located at about 227 rps",
+        "Bottleneck identified at about 227 rps",
         "About 1 USD for the whole verification",
       ],
       ko: [
@@ -184,7 +184,7 @@ const PROJECTS = [
     sections: [
       {
         heading: { en: "Background and goal", ko: "배경과 목표" },
-        body: { en: "QuizLab was a serverless project built on Lambda, so it didn't involve containers or Kubernetes. I started this project to build and run a cluster. The first goal was data flowing end to end, from ingestion to alerts. When I reviewed the code later, I found that data arriving while the processor restarted was lost. So I set a second goal: no data lost when a service stops or fails, and an alert whenever something goes wrong.", ko: "QuizLab은 Lambda 중심의 서버리스 구조여서 컨테이너와 Kubernetes를 다루지 않았습니다. 클러스터를 구성하고 운영하는 경험을 쌓기 위해 이 프로젝트를 시작했습니다. 1차 구축의 목표는 데이터가 수집부터 알림까지 끝까지 흐르는 것이었습니다. 이후 코드를 다시 점검하니, 처리 서비스가 재시작되면 그 사이에 들어온 데이터가 사라지는 구조였습니다. 그래서 두 번째 목표를 \"서비스가 멈추거나 실패해도 데이터를 잃지 않고, 문제가 생기면 알림으로 알 수 있는 상태\"로 정했습니다." },
+        body: { en: "QuizLab was a serverless project built on Lambda, so it didn't involve containers or Kubernetes. I started this project to gain experience building and running a cluster. The first goal was data flowing end to end, from ingestion to alerts. When I reviewed the code later, I found that data arriving while the processor restarted was lost. So I set a second goal: no data lost when a service stops or fails, and an alert whenever something goes wrong.", ko: "QuizLab은 Lambda 중심의 서버리스 구조여서 컨테이너와 Kubernetes를 다루지 않았습니다. 클러스터를 구성하고 운영하는 경험을 쌓기 위해 이 프로젝트를 시작했습니다. 1차 구축의 목표는 데이터가 수집부터 알림까지 끝까지 흐르는 것이었습니다. 이후 코드를 다시 점검하니, 처리 서비스가 재시작되면 그 사이에 들어온 데이터가 사라지는 구조였습니다. 그래서 두 번째 목표를 \"서비스가 멈추거나 실패해도 데이터를 잃지 않고, 문제가 생기면 알림으로 알 수 있는 상태\"로 정했습니다." },
       },
       {
         heading: { en: "Architecture", ko: "아키텍처" },
@@ -255,7 +255,7 @@ const PROJECTS = [
         body: { en: "", ko: "" },
         list: {
           en: [
-            "<b>Response time missed the target.</b> p95 latency was 5.35 seconds against a 300 ms target. To save cost I tested on two small t3.small nodes, and the load tool ran on the same nodes and shared their CPU. I read the number as showing where the bottleneck is rather than the service's real performance. Adding pods without adding nodes didn't raise throughput, so the next step is node autoscaling and running the load tool separately before measuring again.",
+            "<b>Response time missed the target.</b> p95 latency was 5.35 seconds against a 300 ms target. To save cost I tested on two small t3.small nodes, and the load tool ran on the same nodes and shared their CPU. So I read the number as showing where the bottleneck is, not the service's actual performance. Adding pods without adding nodes didn't raise throughput, so the next step is node autoscaling and running the load tool separately before measuring again.",
             "<b>Only one processor runs.</b> The stream has one shard, so two processors would both handle the same data. At this scale one is right. How processors would split shards when the shard count grows is written up in the design doc.",
             "<b>Some tests weren't run.</b> Node replacement, catching up after a long outage, and permission errors weren't tested for lack of time, and neither was replaying the 1,513 queued records. They're recorded as not run in the verification doc.",
             "<b>Not currently deployed.</b> I deleted all AWS resources after verification to save cost. The same environment can be recreated from the Terraform code at any time.",
@@ -284,7 +284,7 @@ const PROJECTS = [
     year: "2026",
     title: { en: "QuizLab: Serverless AI Quiz Platform", ko: "QuizLab: 서버리스 AI 퀴즈 플랫폼" },
     summary: {
-      en: "When a lecture PDF is uploaded to S3, an asynchronous pipeline split into Lambda and SQS creates practice questions with Amazon Bedrock. The infrastructure is defined in Terraform.",
+      en: "When a lecture PDF is uploaded to S3, an asynchronous pipeline built on Lambda and SQS generates practice questions with Amazon Bedrock. I built the infrastructure with Terraform.",
       ko: "강의 자료 PDF를 S3에 올리면 Lambda와 SQS로 나눈 비동기 파이프라인이 Amazon Bedrock으로 연습 문제를 만듭니다. 인프라는 Terraform으로 구축했습니다.",
     },
     meta: {
@@ -305,28 +305,28 @@ const PROJECTS = [
       {
         heading: { en: "Overview", ko: "개요" },
         body: {
-          en: "QuizLab turns uploaded lecture notes in PDF form into practice questions using generative AI. It builds on a learning service idea I planned in university, which won an award at a startup competition, and implements it on AWS with the focus on infrastructure design. All infrastructure is defined in Terraform, and the design avoids a NAT Gateway to keep costs down while making sure no request is lost.",
+          en: "QuizLab turns uploaded lecture notes in PDF form into practice questions using generative AI. It is based on a learning service idea I planned in university, which received an honorable mention at a startup competition. I implemented it on AWS with a focus on infrastructure design. All infrastructure is defined in Terraform, and the design avoids a NAT Gateway to keep costs down while making sure no request is lost.",
           ko: "QuizLab은 강의 자료 PDF를 올리면 생성형 AI가 연습 문제를 만들어 주는 서비스입니다. 대학 시절 기획해 창업 공모전에서 장려상을 받은 학습 서비스 아이디어를 바탕으로, 인프라 설계와 구축에 초점을 맞춰 AWS에 구현했습니다. 모든 인프라를 Terraform으로 정의했고, NAT Gateway 없이 비용을 줄이면서도 요청이 유실되지 않도록 구성했습니다.",
         },
       },
       {
         heading: { en: "Architecture", ko: "설계" },
         body: {
-          en: "Each PDF upload to S3 triggers a Lambda function that places a job on SQS; a second function picks it up, extracts the PDF text, generates questions with Amazon Bedrock, and saves them to a separate bucket. Without a NAT Gateway, the Lambda functions run outside the VPC and reach AWS services directly. No web app was built; the EC2 Auto Scaling group behind CloudFront and an ALB serves only a guide page. The infrastructure is defined in Terraform.",
+          en: "Each PDF upload to S3 triggers a Lambda function that puts a job on SQS. A second function picks up the job, extracts the text from the PDF, generates questions with Amazon Bedrock, and saves them to a separate bucket. Since there is no NAT Gateway, the Lambda functions run outside the VPC and reach AWS services directly. I didn't build a web app, so the EC2 Auto Scaling group behind CloudFront and the ALB serves only a guide page. The infrastructure is defined in Terraform.",
           ko: "PDF가 S3에 업로드되면 Lambda가 작업을 SQS에 넣고, 다른 Lambda가 작업을 꺼내 PDF 텍스트를 추출한 뒤 Amazon Bedrock으로 문제를 생성해 별도 버킷에 저장합니다. NAT Gateway를 두지 않는 대신 Lambda는 VPC 밖에서 AWS 서비스에 접근합니다. 웹 앱은 만들지 않았고, CloudFront와 ALB 뒤의 EC2 Auto Scaling 그룹은 안내 페이지만 제공합니다. 인프라는 Terraform으로 구성했습니다.",
         },
       },
       {
         heading: { en: "Results", ko: "결과" },
         body: {
-          en: "An end-to-end test from PDF upload to stored quiz emptied the queue and left nothing in the dead-letter queue. Skipping the NAT Gateway saves an estimated $45 a month. CloudWatch alarms cover only signals that mean something is actually broken, such as load balancer errors, unhealthy servers, function errors, and failed jobs, and send alerts by email.",
+          en: "An end-to-end test from PDF upload to stored quiz emptied the queue and left nothing in the dead-letter queue. Skipping the NAT Gateway saves an estimated $45 a month. CloudWatch alarms are set only on signals that indicate a real failure, such as load balancer errors, unhealthy servers, function errors, and failed jobs, and they send alerts by email.",
           ko: "PDF 업로드부터 퀴즈 저장까지 종단 테스트를 진행해, 큐가 모두 비워지고 실패 큐에 남은 작업이 없는 것을 확인했습니다. NAT Gateway를 두지 않아 월 약 45달러의 예상 비용을 줄였습니다. CloudWatch 알람은 로드밸런서 오류, 비정상 서버, 함수 오류, 실패 큐처럼 실제 장애를 뜻하는 신호에만 설정해 이메일로 받도록 했습니다.",
         },
       },
       {
-        heading: { en: "Issue", ko: "이슈 대응" },
+        heading: { en: "Troubleshooting", ko: "이슈 대응" },
         body: {
-          en: "The first version ran PDF parsing, question generation, and storage in a single Lambda function, so a timeout at any point dropped the request without a trace. I split it into a quick step that responds to the upload and a worker that does the generation, connected by SQS. Failed jobs are retried, jobs that keep failing are kept in a dead-letter queue, and each function's IAM permissions were narrowed to what it actually does.",
+          en: "The first version ran PDF parsing, question generation, and storage in a single Lambda function, so a timeout at any point dropped the request without a trace. I split it into a step that responds to the upload right away and a worker that does the generation, and connected the two with SQS. Failed jobs are retried, jobs that keep failing are kept in a dead-letter queue, and each function's IAM permissions were narrowed to what it actually does.",
           ko: "처음에는 Lambda 하나가 PDF 처리, 문제 생성, 저장을 모두 맡아 중간에 시간이 초과되면 요청이 기록 없이 사라졌습니다. 업로드에 바로 응답하는 단계와 실제 생성 작업 단계로 나누고 SQS로 연결했습니다. 실패한 작업은 다시 시도하고 계속 실패하면 별도 큐에 남도록 했으며, 함수별 IAM 권한도 실제 역할에 맞게 줄였습니다.",
         },
       },
@@ -353,7 +353,7 @@ const PROJECTS = [
       en: "Hybrid Cloud Infrastructure for Privacy-Preserving Analytics",
       ko: "하이브리드 클라우드 개인정보 분석 인프라",
     },
-    summary: { en: "A team of six built infrastructure that keeps raw personal data on premises and analyzes only pseudonymized data on AWS. I built the CI/CD pipeline that checks and deploys app code and pseudonymization rules, and the results app for checking analysis requests and export records.", ko: "원본 개인정보는 온프레미스에 두고, 가명처리한 데이터만 AWS에서 분석하는 인프라를 6명이 구축했습니다. 저는 앱 코드와 가명처리 규칙을 검사해 배포하는 CI/CD 파이프라인과, 분석 신청과 반출 기록을 확인하는 결과 조회 앱을 맡았습니다." },
+    summary: { en: "A team of six built infrastructure that keeps raw personal data on premises and analyzes only pseudonymized data on AWS. I built the CI/CD pipeline that tests and deploys app code and pseudonymization rules, and the results app for reviewing analysis requests and export records.", ko: "원본 개인정보는 온프레미스에 두고, 가명처리한 데이터만 AWS에서 분석하는 인프라를 6명이 구축했습니다. 저는 앱 코드와 가명처리 규칙을 검사해 배포하는 CI/CD 파이프라인과, 분석 신청과 반출 기록을 확인하는 결과 조회 앱을 맡았습니다." },
     meta: {
       period: "2026.11 – 2026.12",
       team: { en: "Team project (6)", ko: "팀 프로젝트 (6명)" },
@@ -374,7 +374,7 @@ const PROJECTS = [
     sections: [
       {
         heading: { en: "Background and goal", ko: "배경과 목표" },
-        body: { en: "Public institutions want to analyze data in the cloud, but moving raw personal data outside is a heavy burden. The team assumed an institution with a policy team that wants to analyze welfare data and a security team that wants to control raw data leaving the building. Following the Personal Information Protection Commission's pseudonymization guidelines, we kept raw data on premises and analyzed only pseudonymized data on AWS. My goal on the CI/CD side was to stop a bad change to the pseudonymization rules from leaking personal data, before it was deployed.", ko: "공공기관은 클라우드에서 데이터를 분석하고 싶어도, 원본 개인정보를 외부로 옮기는 데 부담이 큽니다. 팀은 복지 데이터를 분석하려는 정책기획팀과 원본 반출을 통제하려는 정보보호팀이 있는 기관을 가정했습니다. 개인정보보호위원회의 가명정보 처리 가이드라인에 따라, 원본은 온프레미스에 두고 가명처리한 데이터만 AWS에서 분석하는 구조를 목표로 정했습니다. CI/CD에서는 가명처리 규칙이 잘못 바뀌어 개인정보가 반출되는 일을 배포 전에 막는 것을 목표로 했습니다." },
+        body: { en: "Public institutions want to analyze data in the cloud, but moving raw personal data outside the organization is a major concern. The team assumed an institution with a policy team that wants to analyze welfare data and a security team that wants to control raw data leaving the building. Following the Personal Information Protection Commission's pseudonymization guidelines, we kept raw data on premises and analyzed only pseudonymized data on AWS. On the CI/CD side, my goal was to catch a faulty change to the pseudonymization rules before deployment, so that it could not leak personal data.", ko: "공공기관은 클라우드에서 데이터를 분석하고 싶어도, 원본 개인정보를 외부로 옮기는 데 부담이 큽니다. 팀은 복지 데이터를 분석하려는 정책기획팀과 원본 반출을 통제하려는 정보보호팀이 있는 기관을 가정했습니다. 개인정보보호위원회의 가명정보 처리 가이드라인에 따라, 원본은 온프레미스에 두고 가명처리한 데이터만 AWS에서 분석하는 구조를 목표로 정했습니다. CI/CD에서는 가명처리 규칙이 잘못 바뀌어 개인정보가 반출되는 일을 배포 전에 막는 것을 목표로 했습니다." },
       },
       {
         heading: { en: "Architecture", ko: "아키텍처" },
@@ -385,8 +385,8 @@ const PROJECTS = [
         body: { en: "", ko: "" },
         list: {
           en: [
-            "<b>Checks built for pseudonymization rules.</b> Standard checks like secret scanning, static analysis, and vulnerability scans pass even when a rule is changed badly. I added a rule format check and a leak check. The leak check applies the rules to synthetic data with the same code as production and stops the build if any original value or column meant to be dropped remains. The rules folder needs approval from the security lead through CODEOWNERS before merging.",
-            "<b>Argo CD pulls deployments.</b> For Jenkins to deploy with kubectl, the cluster API would have to be exposed and Jenkins given cluster permissions. Instead, Argo CD inside the cluster checks the gitops repo every 3 minutes. I didn't use webhooks either, since they also need an inbound path.",
+            "<b>Checks specific to pseudonymization rules.</b> Standard checks like secret scanning, static analysis, and vulnerability scans pass even when a rule is changed badly. I added a rule format check and a leak check. The leak check applies the rules to synthetic data with the same code as production and stops the build if any original value or column meant to be dropped remains. The rules folder needs approval from the security lead through CODEOWNERS before merging.",
+            "<b>Pull-based deployment with Argo CD.</b> For Jenkins to deploy with kubectl, the cluster API would have to be exposed and Jenkins given cluster permissions. Instead, Argo CD inside the cluster checks the gitops repo every 3 minutes. I didn't use webhooks either, since they also need an inbound path.",
             "<b>Split repos and commit SHA tags.</b> Code lives in the apps repo and deployment settings in the gitops repo. Jenkins tags images with the SHA of the main commit that passed the checks, and only edits the tag in gitops. A production image can be traced to its commit from the tag, and reverting the tag commit rolls back without a rebuild.",
             "<b>Separate Secrets per step.</b> If the raw database account and the AWS key were in one step, that single step could read raw data and send it out. The pseudonymization step that reads raw data and the export step that sends to AWS each get only their own Secret.",
             "<b>Results app.</b> If users could write queries, they could look up a specific person. The app sends only the round, analysis template, conditions, and purpose to Lambda, and Lambda builds SQL only from registered templates. Cells with fewer than five records are hidden inside the Athena query, so real values never reach the app.",
@@ -435,7 +435,7 @@ const PROJECTS = [
         body: { en: "", ko: "" },
         list: {
           en: [
-            "<b>External image registry.</b> Harbor needs a database and Redis, so inside the cluster it would compete with pseudonymization jobs for node resources. I chose GHCR for its low operating cost; images hold only app code, so they don't affect raw data export. The cluster does need an outbound connection, so a closed network would need an internal registry.",
+            "<b>External image registry.</b> Harbor needs a database and Redis, so inside the cluster it would compete with pseudonymization jobs for node resources. I chose GHCR because it is easier to operate. The images hold only app code, so they have no effect on raw data export. The cluster does need an outbound connection, so a closed network would need an internal registry.",
             "<b>Long-lived keys.</b> Vault was applied first to the HMAC key used for pseudonymization. CI and app AWS keys stay long-lived, but the CI key is injected only in the main deploy step and the app key has only analysis request permissions. The next step is short-lived credentials such as GitHub App tokens and Vault dynamic credentials.",
             "<b>Single Argo CD install.</b> Node resources were short, so Argo CD runs as one basic install rather than a high-availability setup. If it stops, deployed apps and workflows keep running; only new deployments stop.",
             "<b>Lambda deployed by hand.</b> Lambda wasn't included in CI/CD and was uploaded from the console, so the repo and the deployed code can drift. Next time it goes through the same pipeline.",
@@ -465,10 +465,10 @@ const PROJECTS = [
     year: "2026",
     thumb: "assets/icons/stack/grafana-mark.svg",
     title: {
-      en: "NAT Redundancy and Monitoring for a Hybrid Setup",
+      en: "NAT Redundancy and Monitoring for Hybrid Infrastructure",
       ko: "하이브리드 인프라 NAT 이중화와 모니터링",
     },
-    summary: { en: "In a hackathon, our team took another team's project as a client and solved the improvements they had left, in three days. I brought monitoring that was split between AWS and on premises into one place.", ko: "해커톤에서 다른 팀의 프로젝트를 고객사로 맡아, 그 팀이 남긴 개선 과제를 3일 동안 해결했습니다. 저는 AWS와 온프레미스에 나뉘어 있던 모니터링을 하나로 합치는 일을 맡았습니다." },
+    summary: { en: "In a three-day hackathon, our team took on another team's project as our client and worked on the improvements they had left unfinished. I brought monitoring that was split between AWS and on premises into one place.", ko: "해커톤에서 다른 팀의 프로젝트를 고객사로 맡아, 그 팀이 남긴 개선 과제를 3일 동안 해결했습니다. 저는 AWS와 온프레미스에 나뉘어 있던 모니터링을 하나로 합치는 일을 맡았습니다." },
     meta: {
       period: "2026.11.02 – 11.04",
       team: { en: "Hackathon team (6)", ko: "해커톤 팀 (6명)" },
@@ -476,8 +476,8 @@ const PROJECTS = [
     },
     points: {
       en: [
-        "Metric sources from 2 to 1",
-        "Email alert when 5xx passes 5%",
+        "Metric sources reduced from 2 to 1",
+        "Email alert when the 5xx rate exceeds 5%",
         "NAT failover in about 0.3 s (team)",
         "NAT redundancy for 4.75 USD more a month (team)",
       ],
@@ -506,7 +506,7 @@ const PROJECTS = [
             "<b>One collector.</b> I also looked at merging into CloudWatch and at managed Grafana. CloudWatch would need an agent on every on-premises server and a charge per custom metric, and managed Grafana still needed a server for Prometheus and Kiali. Team 6 already ran Prometheus on premises, so I extended it to collect AWS metrics too instead of adding a new tool.",
             "<b>Finding where a failure starts.</b> Existing metrics showed only totals such as request count, so a rise in errors didn't show which service it came from. I added Istio: its sidecars collect requests, error rate, and latency between services without changing app code, and Kiali draws the service graph and marks the failing service in red. I accepted the extra node resources the sidecars use.",
             "<b>Dashboards.</b> Grafana has a service dashboard and a server dashboard. Since both read the same Prometheus, you can compare CPU and memory at the moment errors rose and tell first whether the cause is the app or server resources. For service problems, a button at the top opens Kiali.",
-            "<b>Moving alerts.</b> With alerts in CloudWatch, you had to open another screen after getting one, so I moved the rules to Grafana. An alert fires when 5xx responses pass 5% over one minute. Delivery reuses team 6's Lambda and SNS through API Gateway to keep new parts to a minimum.",
+            "<b>Alerts moved to Grafana.</b> With alerts in CloudWatch, you had to open another screen after getting one, so I moved the rules to Grafana. An alert fires when 5xx responses pass 5% over one minute. Delivery reuses team 6's Lambda and SNS through API Gateway to keep new parts to a minimum.",
           ],
           ko: [
             "<b>지표 수집 통합</b>: CloudWatch로 합치는 방법과 관리형 Grafana도 검토했습니다. CloudWatch로 합치면 온프레미스 서버마다 에이전트를 깔아야 하고 커스텀 지표 수만큼 요금이 붙습니다. 관리형 Grafana를 써도 Prometheus와 Kiali를 돌릴 서버는 따로 필요했습니다. 6조가 온프레미스에서 이미 Prometheus를 쓰고 있어서, 새 도구를 들이지 않고 쓰던 Prometheus가 AWS 지표까지 가져오도록 넓혔습니다.",

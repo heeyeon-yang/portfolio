@@ -4,9 +4,9 @@ const UI_TEXT = {
   "nav.projects": { en: "Projects", ko: "프로젝트" },
   "nav.experience": { en: "Experience", ko: "경험" },
 
-  "banner.pill": { en: "How I built", ko: "How I built" },
+  "banner.pill": { en: "How I built this", ko: "How I built this" },
   "banner.summary": {
-    en: "Static site on S3, served through CloudFront.",
+    en: "A static site on S3, served through CloudFront.",
     ko: "S3 정적 호스팅 + CloudFront로 배포한 사이트입니다.",
   },
   "banner.more": { en: "Details", ko: "자세히" },
@@ -26,13 +26,13 @@ const UI_TEXT = {
   "section.certs": { en: "Certifications", ko: "자격증" },
 
   "resume.title": { en: "Resume", ko: "이력서" },
-  "resume.desc": { en: "Full resume in PDF.", ko: "전체 이력서를 PDF로 받을 수 있습니다." },
+  "resume.desc": { en: "My full resume as a PDF.", ko: "전체 이력서를 PDF로 받을 수 있습니다." },
   "resume.btn": { en: "Download PDF", ko: "PDF 다운로드" },
-  "resume.error": { en: "Try again shortly", ko: "잠시 후 다시 시도해 주세요" },
+  "resume.error": { en: "Please try again in a moment.", ko: "잠시 후 다시 시도해 주세요" },
 
   "projects.title": { en: "Projects", ko: "프로젝트" },
   "projects.intro": {
-    en: "Infrastructure projects with the problem, my role, and how it was verified.",
+    en: "Each project covers the problem, my role, and how the results were verified.",
     ko: "각 프로젝트의 문제, 맡은 역할, 검증 방법을 정리했습니다.",
   },
   "projects.github": { en: "GitHub", ko: "GitHub" },
@@ -40,7 +40,7 @@ const UI_TEXT = {
   "slides.download": { en: "Download PDF", ko: "PDF 다운로드" },
   "slides.prev": { en: "Previous slide", ko: "이전 장" },
   "slides.next": { en: "Next slide", ko: "다음 장" },
-  "projects.details": { en: "How I built", ko: "How I built" },
+  "projects.details": { en: "How I built this", ko: "How I built this" },
   "filter.all": { en: "All", ko: "전체" },
   "filter.main": { en: "Main", ko: "메인" },
   "filter.side": { en: "Side", ko: "사이드" },
@@ -68,7 +68,7 @@ const UI_TEXT = {
   "ops.visitors": { en: "Visits", ko: "방문 수" },
   "ops.downloads": { en: "Resume downloads", ko: "이력서 다운로드" },
   "ops.note": {
-    en: "Visits are counted once per browser session, and downloads each time the button issues a download link. Both counts are stored in DynamoDB and read through API Gateway and Lambda.",
+    en: "A visit is counted once per browser session, and a download each time the button generates a download link. Both counts are stored in DynamoDB and read through API Gateway and Lambda.",
     ko: "방문은 브라우저 세션당 한 번, 다운로드는 버튼으로 다운로드 링크를 발급받을 때마다 집계합니다. 두 값은 DynamoDB에 저장되며 API Gateway와 Lambda를 통해 조회합니다.",
   },
   "a11y.menu": { en: "Open menu", ko: "메뉴 열기" },
