@@ -54,7 +54,7 @@ const ABOUT = {
     },
     {
       key: "languages",
-      image: null,
+      image: "assets/hobbies/languages-1.jpg",
       tone: "#3b6fd8",
       title: { en: "Japanese & Spanish", ko: "일본어 · 스페인어" },
       body: {
@@ -64,7 +64,7 @@ const ABOUT = {
     },
     {
       key: "books",
-      image: null,
+      images: ["assets/hobbies/books-1.jpg", "assets/hobbies/books-2.jpg"],
       tone: "#e66386",
       title: { en: "Reading", ko: "독서" },
       body: { en: "A few I keep coming back to.", ko: "자꾸 다시 꺼내 보게 되는 책 몇 권." },
