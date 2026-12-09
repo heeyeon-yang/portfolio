@@ -895,28 +895,49 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 .exp-role { margin-top: 2px; font-size: 15px; color: var(--text-3); }
 #education .exp-role { margin-top: 4px; font-size: 16px; color: var(--text-2); }
 .exp-period { padding-right: 4px; font-size: 15px; color: var(--text-3); flex-shrink: 0; }
-.exp-desc { margin-top: 8px; font-size: 16px; color: var(--text-2); }
-.exp-sections {
+.exp-desc { margin-top: 8px; font-size: 16px; color: var(--text-2); white-space: pre-line; }
+.exp-flow {
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: 14px;
-  row-gap: 12px;
-  margin-top: 16px;
+  column-gap: 16px;
+  row-gap: 14px;
+  margin-top: 18px;
 }
-.exp-sections dt {
-  align-self: start;
-  margin-top: 4px;
-  padding: 5px 10px;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--text) 7%, transparent);
-  font-size: 13px;
+.exp-flow dt {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1;
-  text-align: center;
-  color: var(--text-2);
+  line-height: 26.4px; /* match dd's first line (16px × 1.65) */
+  color: var(--text-3);
   white-space: nowrap;
 }
-.exp-sections dd { margin: 0; font-size: 16px; color: var(--text-2); }
+/* dot */
+.exp-flow dt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9.7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+/* connector to the next step */
+.exp-flow dt::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 22px;
+  bottom: -10px;
+  width: 1px;
+  background: var(--line);
+}
+.exp-flow dt:last-of-type::after { display: none; }
+.exp-flow dt:last-of-type { color: var(--accent-text); }
+.exp-flow dt:last-of-type::before { background: var(--accent); }
+.exp-flow dd { margin: 0; font-size: 16px; color: var(--text-2); }
+.exp-aside { margin-top: 10px; font-size: 16px; color: var(--text-2); }
 .exp-projects { margin-top: 12px; }
 .exp-projects-label { font-size: 14px; color: var(--text-3); }
 .exp-projects .tags { margin-top: 8px; }

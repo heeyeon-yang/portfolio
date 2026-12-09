@@ -24,7 +24,7 @@ const EXPERIENCE = [
     period: "2024.03 – 2025.12",
     desc: {
       en: "EFUB is a club where frontend, backend, and UX/UI members work together to build web services. I joined as a member in my first year and served as an executive in my second, managing projects for three teams and running the design track seminars.",
-      ko: "EFUB은 프론트엔드, 백엔드, UX/UI 파트가 협업해 웹 서비스를 개발하는 동아리입니다. 1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
+      ko: "EFUB은 프론트엔드, 백엔드, UX/UI 파트가 협업해 웹 서비스를 개발하는 동아리입니다.\n1년 차에는 부원으로, 2년 차에는 임원으로 활동하며 3개 팀의 프로젝트 관리와 디자인 파트 세미나를 맡았습니다.",
     },
     // Home page shows summary instead of desc.
     summary: {
@@ -55,6 +55,8 @@ const EXPERIENCE = [
       },
       {
         label: { en: "Seminar", ko: "세미나" },
+        // aside: shown apart from the problem → fix → result flow.
+        aside: true,
         text: {
           en: "Since most members were working with developers for the first time, the design track seminars covered writing screen specs, usability testing, and communicating with developers. In the year-end review, members said the collaboration went smoothly even though it was their first time working with developers.",
           ko: "부원 대부분이 개발자와 처음 협업하는 만큼, 디자인 파트 세미나에는 화면 명세 작성, 사용성 테스트, 개발자와의 소통 방법을 포함했습니다. 연말 활동 평가에서는 \"개발자와 처음 하는 협업임에도 수월하게 진행할 수 있었다\"라는 피드백을 받았습니다.",

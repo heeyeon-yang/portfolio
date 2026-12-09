@@ -380,6 +380,19 @@ function sideItemHTML(p) {
   return `<a class="side-item reveal" href="${projectURL(p)}">${inner}</a>`;
 }
 
+// Flow steps (problem → fix → result) sit on a thin connector line; the last
+// step is the outcome and gets the accent. Asides (e.g. seminar) come first,
+// as a plain paragraph continuing the description, no label.
+function expSectionsHTML(sections) {
+  const flow = sections.filter((x) => !x.aside);
+  const asides = sections.filter((x) => x.aside);
+  const steps = flow.length
+    ? `<dl class="exp-flow">${flow.map((x) => `<dt>${pick(x.label)}</dt><dd>${pick(x.text)}</dd>`).join("")}</dl>`
+    : "";
+  const notes = asides.map((x) => `<p class="exp-aside">${pick(x.text)}</p>`).join("");
+  return notes + steps;
+}
+
 function expItemHTML(e, opts) {
   const compact = typeof opts === "object" && opts.compact;
   return `
@@ -392,7 +405,7 @@ function expItemHTML(e, opts) {
         <span class="exp-period">${pick(e.period)}</span>
       </div>
       ${(compact && e.summary) || e.desc ? `<p class="exp-desc">${pick(compact && e.summary ? e.summary : e.desc)}</p>` : ""}
-      ${e.sections && !compact ? `<dl class="exp-sections">${e.sections.map((x) => `<dt>${pick(x.label)}</dt><dd>${pick(x.text)}</dd>`).join("")}</dl>` : ""}
+      ${e.sections && !compact ? expSectionsHTML(e.sections) : ""}
       ${e.projects && !compact ? expProjectsHTML(e.projects) : ""}
     </li>
   `;
