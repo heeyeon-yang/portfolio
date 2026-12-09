@@ -16,8 +16,8 @@ const ABOUT = {
       tone: "#0ab68b",
       title: { en: "Gym", ko: "운동" },
       body: {
-        en: "Early mornings at the gym, five or more days a week. Two years in and still going.",
-        ko: "새벽 헬스장에 주 5회 이상 갑니다. 2년째 이어가고 있습니다.",
+        en: "I usually go to the gym early in the morning. A workout is how most of my days start.",
+        ko: "주로 새벽에 헬스장에 갑니다. 운동으로 하루를 시작하는 날이 많습니다.",
       },
     },
     {
@@ -26,8 +26,8 @@ const ABOUT = {
       tone: "#6b8f3a",
       title: { en: "Walking around", ko: "산책" },
       body: {
-        en: "A walk every day, and something longer on weekends. Most of the time it turns into window shopping.",
-        ko: "매일 산책을 하고, 주말에는 조금 멀리까지 걸어 다닙니다. 대부분은 구경하고 쇼핑하러 돌아다니는 길입니다.",
+        en: "I like walking without a set destination. It usually ends up as window shopping.",
+        ko: "정해 둔 곳 없이 걷는 걸 좋아합니다. 걷다 보면 대부분 가게 구경으로 이어집니다.",
       },
       stat: { label: { en: "Average steps a day", ko: "하루 평균 걸음 수" }, value: "[00,000]" },
     },
@@ -36,7 +36,7 @@ const ABOUT = {
       image: null,
       tone: "#9a6a3f",
       title: { en: "Café hopping", ko: "카페" },
-      body: { en: "[A bean you liked, a café you go back to]", ko: "[좋았던 원두, 자주 가는 카페]" },
+      body: { en: "I like finding new cafés and trying their coffee.", ko: "새로운 카페를 찾아가 커피를 마셔 보는 걸 좋아합니다." },
     },
     {
       key: "languages",
@@ -44,8 +44,8 @@ const ABOUT = {
       tone: "#3b6fd8",
       title: { en: "Japanese & Spanish", ko: "일본어 · 스페인어" },
       body: {
-        en: "A little every day. Not good at either yet, but the routine holds.",
-        ko: "매일 조금씩 공부합니다. 아직 잘하지는 못하지만 꾸준히 이어가고 있습니다.",
+        en: "Learning a little of each for fun. Still a beginner in both.",
+        ko: "재미로 조금씩 배우고 있습니다. 둘 다 아직 초급입니다.",
       },
     },
     {
