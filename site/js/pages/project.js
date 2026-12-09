@@ -45,7 +45,7 @@ function renderPage() {
     links.push(`<button class="btn btn-outline" type="button" data-slides>${ICONS.slides}<span>${t("projects.slides")}</span></button>`);
   }
   if (p.links && p.links.reference) {
-    links.push(`<a class="btn btn-outline" href="${p.links.reference.url}" target="_blank" rel="noopener">${ICONS.globe}<span>${p.links.reference.label}</span></a>`);
+    links.push(`<a class="btn btn-outline" href="${p.links.reference.url}" target="_blank" rel="noopener">${ICONS.globe}<span>${typeof p.links.reference.label === "object" ? pick(p.links.reference.label) : p.links.reference.label}</span></a>`);
   }
 
   const prev = LIST[i - 1];
@@ -76,7 +76,7 @@ function renderPage() {
       ${points.length ? `<section><h2>${t("project.highlights")}</h2><ul class="detail-points">${points.map((x) => `<li>${x}</li>`).join("")}</ul></section>` : ""}
       ${figureAtTop ? `<section>${figure}</section>` : ""}
       ${sections
-        .map((s) => `<section><h2>${pick(s.heading)}</h2>${pick(s.body) ? `<p>${pick(s.body)}</p>` : ""}${s.list ? `<ul class="detail-points">${pick(s.list).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.figure ? sectionFigure(s.figure, pick(s.heading)) : ""}${s === figureAfter ? figure : ""}</section>`)
+        .map((s) => `<section><h2>${pick(s.heading)}</h2>${pick(s.body) ? pick(s.body).split("\n\n").map((t) => `<p>${t}</p>`).join("") : ""}${s.list ? `<ul class="detail-points">${pick(s.list).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.figure ? sectionFigure(s.figure, pick(s.heading)) : ""}${s === figureAfter ? figure : ""}</section>`)
         .join("")}
       ${sections.length ? "" : `<p class="empty-note">${t("project.writeup")}</p>`}
     </div>
