@@ -574,14 +574,14 @@ const PROJECTS = [
     thumbFill: true,
     title: { en: "Cloud Resume Challenge", ko: "클라우드 포트폴리오 챌린지" },
     summary: {
-      en: "Building this portfolio site on AWS, from static hosting to automated deployment.",
-      ko: "지금 보고 계신 포트폴리오 사이트를 AWS에 구축하는 챌린지로, 정적 호스팅부터 배포 자동화까지 진행하고 있습니다.",
+      en: "Built this portfolio site on AWS, from static hosting to automated deployment.",
+      ko: "이 포트폴리오 사이트를 AWS에 구축한 챌린지로, 정적 호스팅부터 배포 자동화까지 마쳤습니다.",
     },
     meta: {
       period: "2026.10 –",
       team: { en: "Personal", ko: "개인" },
     },
-    tags: ["S3", "CloudFront", "Route 53"],
+    tags: ["S3", "CloudFront", "Route 53", "Lambda", "API Gateway", "DynamoDB", "Terraform", "GitHub Actions"],
     stack: ["S3", "CloudFront", "Route 53"],
     tint: "#8c4fff",
     flow: ["route53", "cloudfront", "s3"],
@@ -596,22 +596,29 @@ const PROJECTS = [
         intro: true,
         heading: { en: "The challenge", ko: "챌린지 소개" },
         body: {
-          en: "The Cloud Resume Challenge takes a resume from a plain HTML page to a website running on AWS, covering hosting, DNS, infrastructure as code, and CI/CD along the way. I left out the visitor counter that the original challenge uses as its backend feature.",
-          ko: "Cloud Resume Challenge는 HTML로 만든 이력서를 AWS 위에서 운영되는 웹사이트로 키워 가는 과제입니다. 호스팅과 DNS에서 시작해 코드형 인프라, CI/CD까지 단계별로 다루는데, 저는 이력서 한 장 대신 이 포트폴리오 사이트로 진행하고 있습니다. 원래 챌린지의 백엔드 기능인 방문자 카운터 대신, 아래 운영 지표와 이력서 다운로드 기능을 붙였습니다.",
+          en: "The Cloud Resume Challenge, created by Forrest Brazeal, is a hands-on project that puts a resume website on AWS and works through hosting, DNS, a serverless API, infrastructure as code, and CI/CD. I built this site by completing it.",
+          ko: "Cloud Resume Challenge는 Forrest Brazeal이 공개한 클라우드 실습 과제로, 이력서 웹사이트를 AWS에 올리면서 호스팅, DNS, 서버리스 API, 코드형 인프라, CI/CD를 단계별로 다룹니다. 이 사이트는 그 과제를 끝까지 진행해 만들었습니다.",
         },
       },
       {
         heading: { en: "Hosting and domain", ko: "사이트 구성" },
         body: {
-          en: "I designed and built the site with HTML, CSS, and JavaScript. The files are stored in a private S3 bucket and served only through CloudFront. The domain is managed in Route 53 and points to CloudFront, with an ACM certificate for HTTPS.",
-          ko: "사이트는 HTML, CSS, JavaScript로 만들었고, 파일은 비공개 S3 버킷에 둔 채 CloudFront를 통해서만 내보냅니다. 도메인은 Route 53에서 관리하면서 CloudFront에 연결했고, HTTPS 인증서는 ACM에서 발급받아 적용했습니다.",
+          en: "The site is plain HTML, CSS, and JavaScript. The files sit in an S3 bucket that blocks all public access and are served only through CloudFront. The domain is managed in Route 53 and points to CloudFront, with an ACM certificate for HTTPS.",
+          ko: "사이트는 HTML, CSS, JavaScript로 만들었습니다. 파일은 퍼블릭 접근을 막은 S3 버킷에 두고 CloudFront를 통해서만 제공하며, 도메인은 Route 53에서 CloudFront로 연결하고 HTTPS는 ACM 인증서로 처리했습니다.",
         },
       },
       {
-        heading: { en: "Deployment", ko: "배포" },
+        heading: { en: "Visits and resume downloads", ko: "방문 수와 이력서 다운로드" },
         body: {
-          en: "To be added.",
-          ko: "작성 예정",
+          en: "A small API on API Gateway and Lambda records visits and resume downloads in DynamoDB. The resume PDF is kept in a separate private bucket. The download button gets a presigned URL that expires after five minutes, so the file has no fixed public link.",
+          ko: "방문 수와 이력서 다운로드 수는 API Gateway와 Lambda로 만든 API가 DynamoDB에 기록합니다. 이력서 PDF는 별도의 비공개 S3 버킷에 두고, 다운로드 버튼을 누르면 5분 동안만 유효한 presigned URL을 발급해 고정된 공개 링크가 없도록 했습니다.",
+        },
+      },
+      {
+        heading: { en: "Infrastructure and deployment", ko: "인프라와 배포" },
+        body: {
+          en: "Resources first built in the console were moved into Terraform with import blocks. GitHub Actions deploys on every push to main: site changes are synced to S3 and the CloudFront cache is invalidated, and backend changes run unit tests, then terraform apply, then smoke tests against the live API. AWS credentials come from GitHub OIDC, so no access keys are stored.",
+          ko: "콘솔에서 만든 리소스는 Terraform import로 옮겨 코드로 관리합니다. 배포는 GitHub Actions로 자동화해서 main에 푸시하면 프론트엔드는 S3 동기화와 CloudFront 캐시 무효화가 진행되고, 백엔드는 단위 테스트를 통과해야 terraform apply가 실행된 뒤 스모크 테스트로 API를 확인합니다. AWS 자격 증명은 GitHub OIDC로 받아 저장소에 액세스 키를 두지 않았습니다.",
         },
       },
     ],
