@@ -16,8 +16,8 @@ const ABOUT = {
       tone: "#0ab68b",
       title: { en: "Gym", ko: "운동" },
       body: {
-        en: "I usually go to the gym early in the morning. A workout is how most of my days start.",
-        ko: "주로 새벽에 헬스장에 갑니다. 운동으로 하루를 시작하는 날이 많습니다.",
+        en: "I started working out in the mornings about two years ago. Starting the day with exercise makes the morning feel longer and fresher.",
+        ko: "아침 운동을 시작한 지 2년 정도 되었습니다. 하루를 운동으로 시작하면 아침을 길고 상쾌하게 쓸 수 있어서 좋습니다.",
       },
     },
     {
@@ -26,8 +26,8 @@ const ABOUT = {
       tone: "#6b8f3a",
       title: { en: "Walking around", ko: "산책" },
       body: {
-        en: "I like walking without a set destination. It usually ends up as window shopping.",
-        ko: "정해 둔 곳 없이 걷는 걸 좋아합니다. 걷다 보면 대부분 가게 구경으로 이어집니다.",
+        en: "I really enjoy short walks. On weekends I head downtown with friends to shop or try new cafés and restaurants.",
+        ko: "짧은 산책을 정말 좋아합니다. 주말에는 친구와 시내에 나가 쇼핑을 하거나 새로운 카페와 식당에 가는 걸 좋아합니다.",
       },
       stat: { label: { en: "Average steps a day", ko: "하루 평균 걸음 수" }, value: "[00,000]" },
     },
@@ -36,7 +36,7 @@ const ABOUT = {
       image: null,
       tone: "#9a6a3f",
       title: { en: "Café hopping", ko: "카페" },
-      body: { en: "I like finding new cafés and trying their coffee.", ko: "새로운 카페를 찾아가 커피를 마셔 보는 걸 좋아합니다." },
+      body: { en: "I love coffee, so I try all kinds of beans. I often go to espresso bars.", ko: "커피를 정말 좋아해서 다양한 원두를 시도해 봅니다. 에스프레소 바에도 자주 갑니다." },
     },
     {
       key: "languages",
@@ -44,8 +44,8 @@ const ABOUT = {
       tone: "#3b6fd8",
       title: { en: "Japanese & Spanish", ko: "일본어 · 스페인어" },
       body: {
-        en: "Learning a little of each for fun. Still a beginner in both.",
-        ko: "재미로 조금씩 배우고 있습니다. 둘 다 아직 초급입니다.",
+        en: "Studying a set amount every day feels rewarding. Lately I've realized how much speaking matters, so I try to say sentences out loud as often as I can.",
+        ko: "매일 정해진 만큼 언어를 공부하는 일이 보람 있습니다. 최근에는 회화의 중요성을 느껴, 문장을 자주 소리 내어 말해 보려고 합니다.",
       },
     },
     {

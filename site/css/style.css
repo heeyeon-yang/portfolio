@@ -1057,6 +1057,7 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
   letter-spacing: 0.02em;
   color: var(--accent-text);
 }
+.kind-label::before { content: "·"; margin: 0 6px; }
 .detail h2 {
   margin-top: 10px;
   font-size: 26px;

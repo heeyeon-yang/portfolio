@@ -1,20 +1,20 @@
 const TOPICS = {
-  reliability: { en: "High availability", ko: "고가용성" },
-  data: { en: "Data pipeline", ko: "데이터 파이프라인" },
-  event: { en: "Event-driven", ko: "이벤트 기반 처리" },
-  hosting: { en: "Static hosting", ko: "정적 호스팅" },
+  kubernetes: { en: "Kubernetes", ko: "쿠버네티스" },
+  availability: { en: "High availability", ko: "고가용성" },
   monitoring: { en: "Monitoring", ko: "모니터링" },
+  automation: { en: "IaC & CI/CD", ko: "IaC와 CI/CD" },
+  serverless: { en: "Serverless", ko: "서버리스" },
 };
 
 const PROJECTS = [
   {
     id: "ha-failover",
     type: "main",
-    topic: "reliability",
+    topics: ["kubernetes", "availability"],
     year: "2026",
     title: {
-      en: "Failure Recovery Under Peak Traffic on EKS Multi-AZ",
-      ko: "트래픽 급증 대비 EKS Multi-AZ 장애 복구 검증",
+      en: "Failure Recovery on EKS Multi-AZ",
+      ko: "EKS Multi-AZ 장애 복구 검증",
     },
     summary: {
       en: "Set up the Kubernetes deployment and HTTPS entry path so the service survives failures on EKS, then broke pods, nodes, and a whole zone to confirm recovery within 60 seconds.",
@@ -23,7 +23,7 @@ const PROJECTS = [
     meta: {
       period: "2026.09 – 2026.10",
       team: { en: "Team project", ko: "팀 프로젝트" },
-      role: { en: "Kubernetes deployment, entry path, app", ko: "Kubernetes 배포, 접속 경로, 서비스 개발" },
+      role: { en: "Kubernetes, HTTPS entry path", ko: "Kubernetes, HTTPS 접속 경로" },
     },
     points: {
       en: [
@@ -159,7 +159,7 @@ const PROJECTS = [
   {
     id: "iot-streaming",
     type: "main",
-    topic: "data",
+    topics: ["kubernetes", "automation"],
     year: "2026",
     title: {
       en: "Real-Time IoT Pipeline on EKS",
@@ -172,7 +172,6 @@ const PROJECTS = [
     meta: {
       period: "2026.08 – 2026.09",
       team: { en: "Personal", ko: "개인" },
-      role: { en: "Design & build", ko: "설계 및 구축" },
     },
     points: {
       en: [
@@ -227,9 +226,9 @@ const PROJECTS = [
   {
     id: "quizlab",
     type: "main",
-    topic: "event",
+    topics: ["serverless", "automation"],
     year: "2026",
-    title: { en: "QuizLab, AI Quiz Platform on AWS", ko: "QuizLab, AWS 기반 AI 퀴즈 플랫폼" },
+    title: { en: "QuizLab: Serverless AI Quiz Platform", ko: "QuizLab: 서버리스 AI 퀴즈 플랫폼" },
     summary: {
       en: "Built a service on AWS that turns lecture PDFs into practice questions with Amazon Bedrock. The web app runs on an EC2 Auto Scaling group, and question generation runs in an asynchronous pipeline built on Lambda and SQS.",
       ko: "강의 자료 PDF를 올리면 Amazon Bedrock이 연습 문제를 만들어 주는 서비스를 AWS에 구축했습니다. 웹 앱은 EC2 Auto Scaling 그룹에서 실행하고, 문제 생성은 Lambda와 SQS로 나눈 비동기 파이프라인에서 처리합니다.",
@@ -237,7 +236,6 @@ const PROJECTS = [
     meta: {
       period: "2026.06 – 2026.07",
       team: { en: "Personal", ko: "개인" },
-      role: { en: "Design & build", ko: "설계 및 구축" },
     },
     points: {
       en: [
@@ -293,16 +291,17 @@ const PROJECTS = [
   {
     id: "hybrid-privacy",
     type: "main",
+    topics: ["kubernetes", "automation"],
     year: "2026",
     title: {
       en: "Hybrid Cloud Infrastructure for Privacy-Preserving Analytics",
-      ko: "하이브리드 클라우드 기반 개인정보 보호 분석 인프라 구축",
+      ko: "하이브리드 클라우드 개인정보 분석 인프라",
     },
     summary: { en: "", ko: "" },
     meta: {
       period: "",
       team: { en: "Team project", ko: "팀 프로젝트" },
-      role: { en: "", ko: "" },
+      role: { en: "CI/CD, results app", ko: "CI/CD, 결과 조회 앱" },
     },
     tags: [],
     stack: [],
@@ -310,13 +309,14 @@ const PROJECTS = [
   },
   {
     id: "hackathon-monitoring",
+    label: { en: "Hackathon", ko: "해커톤" },
     type: "side",
-    topic: "monitoring",
+    topics: ["availability", "monitoring"],
     year: "2026",
     thumb: "assets/icons/stack/grafana.svg",
     title: {
-      en: "NAT Redundancy and Unified Monitoring for a Hybrid Setup",
-      ko: "하이브리드 인프라 NAT 이중화와 모니터링 통합",
+      en: "NAT Redundancy and Monitoring for a Hybrid Setup",
+      ko: "하이브리드 인프라 NAT 이중화와 모니터링",
     },
     summary: {
       en: "Brought AWS and on-premises metrics into one Prometheus and connected Grafana alerts to email, in a three-day hackathon on another team's hybrid infrastructure.",
@@ -420,11 +420,11 @@ const PROJECTS = [
   {
     id: "this-site",
     type: "side",
-    topic: "hosting",
+    topics: ["serverless", "automation"],
     year: "2026",
     thumb: "assets/thumbs/cloud-resume.svg",
     thumbFill: true,
-    title: { en: "Cloud Resume Challenge", ko: "Cloud Resume Challenge" },
+    title: { en: "Cloud Resume Challenge", ko: "클라우드 레쥬메 챌린지" },
     summary: {
       en: "Building this portfolio site on AWS, from static hosting to automated deployment.",
       ko: "해당 포트폴리오 사이트를 AWS에 구축하는 챌린지로, 정적 호스팅부터 배포 자동화까지 진행하고 있습니다.",
@@ -432,7 +432,6 @@ const PROJECTS = [
     meta: {
       period: "2026.10 –",
       team: { en: "Personal", ko: "개인" },
-      role: { en: "Design & build", ko: "설계 및 구축" },
     },
     points: {
       en: [

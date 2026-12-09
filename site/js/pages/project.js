@@ -58,12 +58,12 @@ function renderPage() {
   root.innerHTML = `
     ${back}
     <header class="project-head">
-      <p class="detail-kind">${t(p.type === "main" ? "kind.main" : "kind.side")}</p>
+      <p class="detail-kind">${t(p.type === "main" ? "kind.main" : "kind.side")}${p.label ? `<span class="kind-label">${pick(p.label)}</span>` : ""}</p>
       <h1 class="project-title">${pick(p.title)}</h1>
       <div class="detail-meta">
         <span>${p.meta.period}</span>
         <span>${pick(p.meta.team)}</span>
-        <span>${pick(p.meta.role)}</span>
+        ${pick(p.meta.role) ? `<span>${pick(p.meta.role)}</span>` : ""}
       </div>
       <p class="project-summary">${pick(p.summary)}</p>
       ${tagsHTML(p.tags)}

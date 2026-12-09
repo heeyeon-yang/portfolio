@@ -6,7 +6,7 @@ let typeFilter = typeParam === "main" || typeParam === "side" ? typeParam : "all
 let topicFilter = "all";
 
 function matches(p) {
-  return (typeFilter === "all" || p.type === typeFilter) && (topicFilter === "all" || p.topic === topicFilter);
+  return (typeFilter === "all" || p.type === typeFilter) && (topicFilter === "all" || (p.topics || []).includes(topicFilter));
 }
 
 function renderFilters() {
@@ -21,7 +21,7 @@ function renderFilters() {
     ["side", t("filter.side")],
   ].map(([k, label]) => btn("type", k, label, typeFilter === k));
 
-  const used = new Set(REAL.map((p) => p.topic));
+  const used = new Set(REAL.flatMap((p) => p.topics || []));
   const topics = Object.keys(TOPICS)
     .filter((k) => used.has(k))
     .map((k) => btn("topic", k, pick(TOPICS[k]), topicFilter === k));
@@ -47,7 +47,7 @@ function detailHTML(p) {
         <dl class="detail-facts">
           <div><dt>${t("fact.period")}</dt><dd>${p.meta.period}</dd></div>
           <div><dt>${t("fact.team")}</dt><dd>${pick(p.meta.team)}</dd></div>
-          <div><dt>${t("fact.role")}</dt><dd>${pick(p.meta.role)}</dd></div>
+          ${pick(p.meta.role) ? `<div><dt>${t("fact.role")}</dt><dd>${pick(p.meta.role)}</dd></div>` : ""}
         </dl>
         <div class="detail-links">
           <a class="btn btn-primary" href="${projectURL(p)}"><span>${t("project.view")}</span>${ICONS.arrowRight}</a>
@@ -55,7 +55,7 @@ function detailHTML(p) {
         </div>
       </div>
       <a class="detail-main" href="${projectURL(p)}">
-        <p class="detail-kind">${t(p.type === "main" ? "kind.main" : "kind.side")}</p>
+        <p class="detail-kind">${t(p.type === "main" ? "kind.main" : "kind.side")}${p.label ? `<span class="kind-label">${pick(p.label)}</span>` : ""}</p>
         <h2>${pick(p.title)}</h2>
         ${tagsHTML(p.tags)}
         <p class="detail-summary">${pick(p.summary)}</p>
