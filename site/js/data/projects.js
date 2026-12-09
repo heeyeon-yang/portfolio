@@ -269,7 +269,7 @@ const PROJECTS = [
         },
       },
     ],
-    tags: ["EKS", "Kinesis", "DynamoDB", "Terraform", "ArgoCD", "Prometheus", "k6"],
+    tags: ["EKS", "Kinesis", "DynamoDB", "Terraform", "Argo CD", "Prometheus", "k6"],
     stack: ["EKS", "Kinesis", "DynamoDB", "Terraform"],
     tint: "#ed7100",
     flow: ["kinesis", "eks", "dynamodb"],

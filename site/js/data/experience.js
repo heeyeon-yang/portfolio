@@ -88,10 +88,12 @@ const EDUCATION = [
 ];
 
 const SKILLS = [
-  { label: { en: "Cloud", ko: "클라우드" }, items: ["AWS", "EC2", "S3", "VPC", "IAM", "RDS", "EKS", "Lambda", "CloudWatch"] },
-  { label: { en: "IaC & CI/CD", ko: "IaC & CI/CD" }, items: ["Terraform", "GitHub Actions", "ArgoCD"] },
-  { label: { en: "Container", ko: "컨테이너" }, items: ["Docker", "Kubernetes"] },
-  { label: { en: "Language", ko: "언어" }, items: ["Python", "Bash", "SQL"] },
+  { label: { en: "AWS", ko: "AWS" }, items: ["EC2", "VPC", "ALB", "Route 53", "EKS", "Lambda", "S3", "RDS", "DynamoDB", "Kinesis", "CloudFront"] },
+  { label: { en: "Container", ko: "Container" }, items: ["Docker", "Kubernetes"] },
+  { label: { en: "DevOps", ko: "DevOps" }, items: ["Terraform", "GitHub Actions", "Jenkins", "Argo CD"] },
+  { label: { en: "Monitoring", ko: "Monitoring" }, items: ["Prometheus", "Grafana", "CloudWatch"] },
+  { label: { en: "OS & DB", ko: "OS & DB" }, items: ["Linux", "MySQL"] },
+  { label: { en: "Language", ko: "Language" }, items: ["Python", "Bash", "SQL"] },
 ];
 
 const CERTS = [

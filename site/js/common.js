@@ -414,10 +414,12 @@ function expProjectsHTML(items) {
 
 // Skill tags are tinted with each tool's brand color.
 const SKILL_COLORS = {
-  AWS: "#FF9900", EC2: "#ED7100", S3: "#7AA116", VPC: "#8C4FFF", IAM: "#DD344C", RDS: "#C925D1",
-  EKS: "#ED7100", Lambda: "#ED7100", CloudWatch: "#E7157B",
-  Terraform: "#7B42BC", "GitHub Actions": "#2088FF", ArgoCD: "#EF7B4D",
+  EC2: "#ED7100", VPC: "#8C4FFF", ALB: "#8C4FFF", "Route 53": "#8C4FFF", EKS: "#ED7100", Lambda: "#ED7100",
+  S3: "#7AA116", RDS: "#C925D1", DynamoDB: "#C925D1", Kinesis: "#8C4FFF", CloudFront: "#8C4FFF",
   Docker: "#2496ED", Kubernetes: "#326CE5",
+  Terraform: "#7B42BC", "GitHub Actions": "#2088FF", Jenkins: "#D24939", "Argo CD": "#EF7B4D",
+  Prometheus: "#E6522C", Grafana: "#F46800", CloudWatch: "#E7157B",
+  Linux: "#E8A600", MySQL: "#00758F",
   Python: "#3776AB", Bash: "#4EAA25", SQL: "#00758F",
 };
 
