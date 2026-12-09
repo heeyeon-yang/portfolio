@@ -6,8 +6,8 @@ const UI_TEXT = {
 
   "banner.pill": { en: "How I built this", ko: "How I built this" },
   "banner.summary": {
-    en: "A static site on S3, served through CloudFront.",
-    ko: "S3 정적 호스팅 + CloudFront로 배포한 사이트입니다.",
+    en: "This site runs on AWS.",
+    ko: "AWS에 배포해 운영 중인 사이트입니다.",
   },
   "banner.more": { en: "Details", ko: "자세히" },
 
