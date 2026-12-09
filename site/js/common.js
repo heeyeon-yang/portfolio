@@ -370,7 +370,7 @@ function projectCardHTML(p) {
 function sideItemHTML(p) {
   const thumb = p.thumb ? `<img src="${p.thumb}" alt=""${p.thumbFill ? ' class="fill"' : ""}>` : p.monogram || pick(p.title).slice(0, 2);
   const inner = `
-    <span class="side-thumb">${thumb}</span>
+    <span class="side-thumb${p.thumb && !p.thumbFill && p.tint ? " tinted" : ""}"${p.tint ? ` style="--tint:${p.tint}"` : ""}>${thumb}</span>
     <span class="side-text">
       <span class="side-title">${pick(p.title)}</span><br>
       <span class="side-desc">${pick(p.summary)}</span>

@@ -865,6 +865,10 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
   transition: transform 0.35s var(--ease);
 }
 .side-thumb img { width: 60%; height: 60%; object-fit: contain; }
+.side-thumb.tinted {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 18%, var(--bg)), color-mix(in srgb, var(--tint) 6%, var(--bg)));
+  border-color: color-mix(in srgb, var(--tint) 25%, var(--line));
+}
 .side-thumb:has(img.fill) { overflow: hidden; }
 .side-thumb img.fill { width: 100%; height: 100%; object-fit: cover; }
 .side-item:hover .side-thumb { transform: rotate(-4deg) scale(1.04); }

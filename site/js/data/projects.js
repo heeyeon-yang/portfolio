@@ -463,7 +463,7 @@ const PROJECTS = [
     type: "side",
     topics: ["availability", "monitoring"],
     year: "2026",
-    thumb: "assets/icons/stack/grafana.svg",
+    thumb: "assets/icons/stack/grafana-mark.svg",
     title: {
       en: "NAT Redundancy and Monitoring for a Hybrid Setup",
       ko: "하이브리드 인프라 NAT 이중화와 모니터링",
