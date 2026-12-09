@@ -594,31 +594,31 @@ const PROJECTS = [
     sections: [
       {
         intro: true,
-        heading: { en: "The challenge", ko: "챌린지 소개" },
+        heading: { en: "Overview", ko: "소개" },
         body: {
-          en: "The Cloud Resume Challenge, created by Forrest Brazeal, is a hands-on project that puts a resume website on AWS and works through hosting, DNS, a serverless API, infrastructure as code, and CI/CD. I built this site by completing it.",
-          ko: "Cloud Resume Challenge는 Forrest Brazeal이 공개한 클라우드 실습 과제로, 이력서 웹사이트를 AWS에 올리면서 호스팅, DNS, 서버리스 API, 코드형 인프라, CI/CD를 단계별로 다룹니다. 이 사이트는 그 과제를 끝까지 진행해 만들었습니다.",
+          en: "I built this portfolio site by following the steps of Forrest Brazeal's Cloud Resume Challenge. Putting a resume website on AWS, I practiced hosting, DNS, a serverless API, infrastructure as code, and CI/CD.",
+          ko: "Forrest Brazeal의 Cloud Resume Challenge 단계에 따라 해당 포트폴리오 사이트를 만들었습니다. 이력서 웹사이트를 AWS에 올리면서 호스팅, DNS, 서버리스 API, 코드형 인프라, CI/CD를 실습해 보았습니다.",
         },
       },
       {
-        heading: { en: "Hosting and domain", ko: "사이트 구성" },
+        heading: { en: "Hosting", ko: "호스팅" },
         body: {
-          en: "The site is plain HTML, CSS, and JavaScript. The files sit in an S3 bucket that blocks all public access and are served only through CloudFront. The domain is managed in Route 53 and points to CloudFront, with an ACM certificate for HTTPS.",
-          ko: "사이트는 HTML, CSS, JavaScript로 만들었습니다. 파일은 퍼블릭 접근을 막은 S3 버킷에 두고 CloudFront를 통해서만 제공하며, 도메인은 Route 53에서 CloudFront로 연결하고 HTTPS는 ACM 인증서로 처리했습니다.",
+          en: "The S3 bucket is private and can only be reached through CloudFront. The domain is on Route 53, with an ACM certificate for HTTPS.",
+          ko: "S3 버킷은 비공개로 두고 CloudFront를 통해서만 접근하게 했습니다. 도메인은 Route 53으로, HTTPS 인증서는 ACM으로 연결했습니다.",
         },
       },
       {
-        heading: { en: "Visits and resume downloads", ko: "방문 수와 이력서 다운로드" },
+        heading: { en: "Backend", ko: "백엔드" },
         body: {
-          en: "A small API on API Gateway and Lambda records visits and resume downloads in DynamoDB. The resume PDF is kept in a separate private bucket. The download button gets a presigned URL that expires after five minutes, so the file has no fixed public link.",
-          ko: "방문 수와 이력서 다운로드 수는 API Gateway와 Lambda로 만든 API가 DynamoDB에 기록합니다. 이력서 PDF는 별도의 비공개 S3 버킷에 두고, 다운로드 버튼을 누르면 5분 동안만 유효한 presigned URL을 발급해 고정된 공개 링크가 없도록 했습니다.",
+          en: "Visit and download counts go through an API built with API Gateway, Lambda, and DynamoDB. The resume PDF stays in a private bucket and is downloaded through a link that expires after five minutes.",
+          ko: "방문 수와 다운로드 수를 저장하는 API를 API Gateway, Lambda, DynamoDB로 만들었습니다. 이력서 PDF는 비공개 버킷에 두고, 5분 동안만 유효한 링크로 내려받게 했습니다.",
         },
       },
       {
-        heading: { en: "Infrastructure and deployment", ko: "인프라와 배포" },
+        heading: { en: "Deployment", ko: "배포" },
         body: {
-          en: "Resources first built in the console were moved into Terraform with import blocks. GitHub Actions deploys on every push to main: site changes are synced to S3 and the CloudFront cache is invalidated, and backend changes run unit tests, then terraform apply, then smoke tests against the live API. AWS credentials come from GitHub OIDC, so no access keys are stored.",
-          ko: "콘솔에서 만든 리소스는 Terraform import로 옮겨 코드로 관리합니다. 배포는 GitHub Actions로 자동화해서 main에 푸시하면 프론트엔드는 S3 동기화와 CloudFront 캐시 무효화가 진행되고, 백엔드는 단위 테스트를 통과해야 terraform apply가 실행된 뒤 스모크 테스트로 API를 확인합니다. AWS 자격 증명은 GitHub OIDC로 받아 저장소에 액세스 키를 두지 않았습니다.",
+          en: "Resources first made in the console were moved into Terraform. On every push to main, GitHub Actions runs the tests and deploys, using AWS credentials from OIDC.",
+          ko: "콘솔에서 만든 리소스는 Terraform으로 옮겼습니다. main에 푸시하면 GitHub Actions가 테스트와 배포를 진행하고, AWS 권한은 OIDC로 받습니다.",
         },
       },
     ],
