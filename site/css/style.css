@@ -2162,6 +2162,8 @@ html.replay-open { overflow: hidden; }
   transition: opacity 0.45s var(--ease);
 }
 .hobby-photo.is-on { opacity: 1; }
+/* Hobby photos can't be dragged out or long-pressed to save (see about.js) */
+.hobby-card { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
 .hobby-card.has-image .hobby-face::after {
   content: "";
   position: absolute;

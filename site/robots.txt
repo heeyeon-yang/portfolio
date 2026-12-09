@@ -1,0 +1,29 @@
+# Pages stay open to normal search engines.
+User-agent: *
+Allow: /
+
+# AI training and AI search crawlers: keep out entirely.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: omgilibot
+Disallow: /
+
+# Image search bots: no images (pages are still indexed by the main bots).
+User-agent: Googlebot-Image
+User-agent: Bingbot-Image
+User-agent: msnbot-media
+User-agent: YandexImages
+Disallow: /assets/

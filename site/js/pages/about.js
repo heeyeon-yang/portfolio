@@ -33,7 +33,7 @@
       : "";
     const attrs = clone ? 'tabindex="-1" aria-hidden="true" data-clone' : `aria-expanded="${openKey === h.key}" aria-controls="hobby-panel"`;
     return `
-      <button type="button" class="hobby-card${imgs.length ? " has-image" : ""}${openKey === h.key ? " is-open" : ""}" data-hobby="${h.key}" ${attrs}>
+      <button type="button" draggable="false" class="hobby-card${imgs.length ? " has-image" : ""}${openKey === h.key ? " is-open" : ""}" data-hobby="${h.key}" ${attrs}>
         <span class="hobby-sheet" aria-hidden="true"></span>
         <span class="hobby-face" style="${bg}">${layers}<span class="hobby-title">${pick(h.title)}</span>${dots}</span>
       </button>`;
@@ -270,4 +270,10 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && openKey) toggle(openKey);
   });
+  // Hobby photos: no right-click menu or drag-out, so they aren't saved in one click.
+  for (const type of ["contextmenu", "dragstart"]) {
+    document.addEventListener(type, (e) => {
+      if (e.target.closest(".hobby-card")) e.preventDefault();
+    });
+  }
 })();
