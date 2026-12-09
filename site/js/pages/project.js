@@ -41,6 +41,9 @@ function renderPage() {
   if (p.links && p.links.github) {
     links.push(`<a class="btn btn-outline" href="${p.links.github}" target="_blank" rel="noopener">${ICONS.github}<span>${t("projects.github")}</span></a>`);
   }
+  if (p.slides && p.slides.count) {
+    links.push(`<button class="btn btn-outline" type="button" data-slides>${ICONS.slides}<span>${t("projects.slides")}</span></button>`);
+  }
   if (p.links && p.links.reference) {
     links.push(`<a class="btn btn-outline" href="${p.links.reference.url}" target="_blank" rel="noopener">${ICONS.globe}<span>${p.links.reference.label}</span></a>`);
   }
@@ -114,4 +117,79 @@ document.addEventListener("click", (e) => {
   if (src && src.naturalWidth) box.style.setProperty("--ar", src.naturalWidth / src.naturalHeight);
   box.showModal();
   box.querySelector(".lightbox-body").scrollTo(0, 0);
+});
+
+/* ---------- Slide viewer ----------
+   Data: slides: { dir: "assets/slides/<id>/", count: 24, ext: "jpg", pdf: "assets/slides/<id>.pdf" }
+   Pages are dir + 01.jpg, 02.jpg, ... (made from the PDF with scripts/pdf-to-slides.sh). */
+
+function slideSrc(sl, n) {
+  return `${sl.dir}${String(n).padStart(2, "0")}.${sl.ext || "jpg"}`;
+}
+
+function openSlides(p) {
+  const sl = p.slides;
+  let box = document.getElementById("slides-viewer");
+  if (box) box.remove();
+  box = document.createElement("dialog");
+  box.id = "slides-viewer";
+  box.className = "slides-viewer";
+  box.innerHTML = `
+    <div class="slides-bar">
+      <span class="slides-title">${pick(p.title)}</span>
+      <span class="slides-count" aria-live="polite"></span>
+      <div class="slides-actions">
+        ${sl.pdf ? `<a class="btn btn-outline slides-download" href="${sl.pdf}" download>${ICONS.download}<span>${t("slides.download")}</span></a>` : ""}
+        <button class="icon-btn" type="button" data-close aria-label="${t("modal.close")}">${ICONS.close}</button>
+      </div>
+    </div>
+    <div class="slides-stage">
+      <button class="slides-nav prev" type="button" aria-label="${t("slides.prev")}">${ICONS.chevronLeft}</button>
+      <img alt="">
+      <button class="slides-nav next" type="button" aria-label="${t("slides.next")}">${ICONS.chevronRight}</button>
+    </div>
+  `;
+  document.body.appendChild(box);
+
+  const img = box.querySelector(".slides-stage img");
+  const count = box.querySelector(".slides-count");
+  const prevBtn = box.querySelector(".slides-nav.prev");
+  const nextBtn = box.querySelector(".slides-nav.next");
+  let n = 1;
+  const show = (k) => {
+    n = Math.min(Math.max(k, 1), sl.count);
+    img.src = slideSrc(sl, n);
+    img.alt = `${pick(p.title)} ${n} / ${sl.count}`;
+    count.textContent = `${n} / ${sl.count}`;
+    prevBtn.disabled = n === 1;
+    nextBtn.disabled = n === sl.count;
+    if (n < sl.count) new Image().src = slideSrc(sl, n + 1);
+  };
+  prevBtn.addEventListener("click", () => show(n - 1));
+  nextBtn.addEventListener("click", () => show(n + 1));
+  box.querySelector("[data-close]").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("slides-stage")) box.close(); });
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(n - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); show(n + 1); }
+  });
+  let x0 = null;
+  img.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(dx < 0 ? n + 1 : n - 1);
+    x0 = null;
+  });
+  box.addEventListener("close", () => box.remove());
+  show(1);
+  box.tabIndex = -1;
+  box.showModal();
+  box.focus();
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-slides]")) return;
+  const p = LIST.find((q) => q.id === projectId);
+  if (p && p.slides) openSlides(p);
 });
