@@ -247,7 +247,9 @@ function renderModal() {
   const p = PROJECTS.find((x) => x.id === HOW_I_BUILT_ID);
   if (!p) return;
   const points = pick(p.points) || [];
-  const sections = p.sections || [];
+  const intro = (p.sections || []).filter((s) => s.intro);
+  const sections = (p.sections || []).filter((s) => !s.intro);
+  const sectionHTML = (s) => `<div><h3>${pick(s.heading)}</h3><p>${pick(s.body)}</p></div>`;
   modal.innerHTML = `
     <div class="modal-inner">
       <div class="modal-head">
@@ -260,14 +262,12 @@ function renderModal() {
           <button class="icon-btn" type="button" data-close aria-label="${t("modal.close")}">${ICONS.close}</button>
         </div>
       </div>
+      ${intro.length ? `<div class="modal-sections modal-intro">${intro.map(sectionHTML).join("")}</div>` : `<div class="modal-sections modal-intro"><p>${pick(p.summary)}</p></div>`}
       ${thumbHTML(p.diagram, p.stack, p.flow, p.tint)}
       ${opsPanelHTML()}
       <div class="modal-sections">
-        <p>${pick(p.summary)}</p>
         ${points.length ? `<div><h3>${t("project.highlights")}</h3><ul class="detail-points">${points.map((x) => `<li>${x}</li>`).join("")}</ul></div>` : ""}
-        ${sections
-          .map((s) => `<div><h3>${pick(s.heading)}</h3><p>${pick(s.body)}</p></div>`)
-          .join("")}
+        ${sections.map(sectionHTML).join("")}
       </div>
     </div>
   `;

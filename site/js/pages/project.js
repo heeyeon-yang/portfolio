@@ -30,7 +30,9 @@ function renderPage() {
   document.title = `${pick(p.title)} — Heeyeon Yang`;
 
   const points = pick(p.points) || [];
-  const sections = p.sections || [];
+  const allSections = p.sections || [];
+  const intro = allSections.filter((s) => s.intro);
+  const sections = allSections.filter((s) => !s.intro);
   const figure = p.figure
     ? `<figure class="project-figure${p.figureSize === "narrow" ? " is-narrow" : ""}"><button class="figure-open" type="button" data-zoom="${p.figure}" aria-label="${pick(p.title)} architecture"><img src="${p.figure}" alt="${pick(p.title)} architecture"></button></figure>`
     : "";
@@ -70,6 +72,8 @@ function renderPage() {
       ${links.length ? `<div class="detail-links">${links.join("")}</div>` : ""}
     </header>
 
+    ${intro.map((s) => `<section class="project-intro"><h2>${pick(s.heading)}</h2>${pick(s.body).split("\n\n").map((t) => `<p>${t}</p>`).join("")}</section>`).join("")}
+
     ${p.id === HOW_I_BUILT_ID ? opsPanelHTML() : ""}
 
     <div class="project-body">
@@ -78,7 +82,7 @@ function renderPage() {
       ${sections
         .map((s) => `<section><h2>${pick(s.heading)}</h2>${pick(s.body) ? pick(s.body).split("\n\n").map((t) => `<p>${t}</p>`).join("") : ""}${s.list ? `<ul class="detail-points">${pick(s.list).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.figure ? sectionFigure(s.figure, pick(s.heading)) : ""}${s === figureAfter ? figure : ""}</section>`)
         .join("")}
-      ${sections.length ? "" : `<p class="empty-note">${t("project.writeup")}</p>`}
+      ${allSections.length ? "" : `<p class="empty-note">${t("project.writeup")}</p>`}
     </div>
 
     <nav class="pager">${navLink(prev, "prev")}${navLink(next, "next")}</nav>

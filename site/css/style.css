@@ -1167,6 +1167,10 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 [data-theme="dark"] .project-figure img { filter: brightness(0.92); }
 .project-figure.is-narrow { max-width: 640px; margin-left: auto; margin-right: auto; }
 .project-body { margin-top: 56px; display: grid; gap: 48px; }
+.project-intro { margin-top: 48px; }
+.project-intro h2 { font-size: 22px; letter-spacing: -0.015em; margin-bottom: 12px; }
+.project-intro p { color: var(--text-2); font-size: 17px; line-height: 1.8; }
+.project-intro + .ops-panel { margin-top: 32px; }
 .project-body h2 { font-size: 22px; letter-spacing: -0.015em; margin-bottom: 12px; }
 .project-body p { color: var(--text-2); }
 .pager {
@@ -1277,21 +1281,22 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 .modal h2 { font-size: 24px; letter-spacing: -0.02em; }
 .modal .thumb { margin-top: 24px; }
 .modal-sections { display: grid; gap: 20px; margin-top: 28px; }
-.modal-sections h3 { font-size: 16px; font-weight: 650; }
-.modal-sections p { margin-top: 4px; font-size: 16px; color: var(--text-2); }
+.modal-sections h3 { font-size: 18px; font-weight: 650; }
+.modal-sections p { margin-top: 6px; font-size: 17px; line-height: 1.8; color: var(--text-2); }
+.modal-intro { margin-top: 20px; }
 .ops-panel {
   margin-top: 24px;
-  padding: 16px 20px;
+  padding: 20px 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-subtle);
 }
-.ops-panel h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; }
+.ops-panel h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 650; }
 .ops-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .ops-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 0; }
-.ops-grid dt { font-size: 13px; color: var(--text-3); }
-.ops-grid dd { margin: 2px 0 0; font-family: var(--display); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.ops-note { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--text-3); }
+.ops-grid dt { font-size: 15px; color: var(--text-2); }
+.ops-grid dd { margin: 2px 0 0; font-family: var(--display); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ops-note { margin-top: 14px; font-size: 15px; line-height: 1.7; color: var(--text-2); }
 @media (max-width: 520px) {
   .modal-inner { padding: 0 20px 24px; }
   .modal-head { padding-top: 20px; }
