@@ -690,8 +690,8 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 /* Service flow inside the placeholder */
 .thumb.tinted {
   background:
-    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tint) 9%, transparent), transparent 60%),
-    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--tint) 6%, transparent), transparent 55%),
+    radial-gradient(130% 100% at 0% 0%, color-mix(in srgb, var(--tint) 14%, transparent), transparent 70%),
+    radial-gradient(100% 90% at 100% 100%, color-mix(in srgb, var(--tint) 10%, transparent), transparent 65%),
     var(--bg-subtle);
 }
 .flow {
