@@ -18,15 +18,24 @@
   const introHTML = () => `<div class="about-lede">${ABOUT.intro.map((p) => `<p>${txt(p)}</p>`).join("")}</div>`;
 
   /* ---------- hobby cards ---------- */
+  const photos = (h) => h.images || (h.image ? [h.image] : []);
+  const photoAt = {}; // key -> index of the photo showing
+
   function cardHTML(h, clone) {
-    const bg = h.image
-      ? `--img:url('${h.image}')`
-      : `--tone:${h.tone || "#55555a"}`;
+    const imgs = photos(h);
+    const cur = photoAt[h.key] || 0;
+    const bg = `--tone:${h.tone || "#55555a"}`;
+    const layers = imgs
+      .map((src, i) => `<span class="hobby-photo${i === cur ? " is-on" : ""}" style="background-image:url('${src}')"></span>`)
+      .join("");
+    const dots = imgs.length > 1
+      ? `<span class="hobby-dots">${imgs.map((_, i) => `<i${i === cur ? ' class="is-on"' : ""}></i>`).join("")}</span>`
+      : "";
     const attrs = clone ? 'tabindex="-1" aria-hidden="true" data-clone' : `aria-expanded="${openKey === h.key}" aria-controls="hobby-panel"`;
     return `
-      <button type="button" class="hobby-card${h.image ? " has-image" : ""}${openKey === h.key ? " is-open" : ""}" data-hobby="${h.key}" ${attrs}>
+      <button type="button" class="hobby-card${imgs.length ? " has-image" : ""}${openKey === h.key ? " is-open" : ""}" data-hobby="${h.key}" ${attrs}>
         <span class="hobby-sheet" aria-hidden="true"></span>
-        <span class="hobby-face" style="${bg}"><span class="hobby-title">${pick(h.title)}</span></span>
+        <span class="hobby-face" style="${bg}">${layers}<span class="hobby-title">${pick(h.title)}</span>${dots}</span>
       </button>`;
   }
 
@@ -64,6 +73,20 @@
       c.classList.toggle("is-open", on);
       if (!c.hasAttribute("data-clone")) c.setAttribute("aria-expanded", on);
     });
+  }
+
+  // Cards with several photos: each click shows the next one (clones included).
+  function nextPhoto(key) {
+    const h = ABOUT.hobbies.find((x) => x.key === key);
+    const n = photos(h).length;
+    if (n < 2) return false;
+    const cur = ((photoAt[key] || 0) + 1) % n;
+    photoAt[key] = cur;
+    document.querySelectorAll(`.hobby-card[data-hobby="${key}"]`).forEach((c) => {
+      c.querySelectorAll(".hobby-photo").forEach((el, i) => el.classList.toggle("is-on", i === cur));
+      c.querySelectorAll(".hobby-dots i").forEach((el, i) => el.classList.toggle("is-on", i === cur));
+    });
+    return true;
   }
 
   function toggle(key) {
@@ -229,7 +252,13 @@
     const card = e.target.closest(".hobby-card");
     if (card) {
       if (dragged) return (dragged = false);
-      return toggle(card.dataset.hobby);
+      const key = card.dataset.hobby;
+      // Multi-photo card: click flips to the next photo and keeps its panel open.
+      if (nextPhoto(key)) {
+        if (openKey !== key) toggle(key);
+        return;
+      }
+      return toggle(key);
     }
     if (e.target.closest("[data-hobby-close]")) {
       const key = openKey;

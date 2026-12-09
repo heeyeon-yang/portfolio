@@ -5,8 +5,8 @@ const ABOUT = {
   // Intro: one entry per paragraph. DRAFT from Jade's notes; rewrite freely.
   intro: [
     {
-      en: "While studying UX design, I became more interested in the structure a screen runs on than in designing the screen itself, so I started studying infrastructure. The convenience users feel can also be solved with technology, and since I like finding the cause of a problem in the structure, solving things with technology felt like a better fit for me than design. I studied for certifications and built personal projects, and I'm now designing and running infrastructure as part of a team in the kt cloud Cloud Infrastructure Program.",
-      ko: "UX 디자인을 전공하던 중, 화면을 설계하는 일보다 그 화면이 어떤 구조 위에서 돌아가는지에 더 관심이 생겨 인프라 공부를 시작했습니다. 사용자가 느끼는 편의성은 기술로도 해결할 수 있고, 문제의 원인을 구조에서 찾는 걸 좋아하는 저에게는 디자인보다 기술로 해결하는 일이 더 잘 맞는다고 생각했습니다. 자격증을 취득하며 개인 프로젝트로 공부했고, 지금은 kt cloud 클라우드 인프라 과정에서 팀 단위로 인프라를 설계하고 운영하고 있습니다.",
+      en: "While studying UX design, I became more interested in the structure a screen runs on than in designing the screen itself, so I started studying infrastructure. The convenience users feel can also be solved with technology, and since I like finding the cause of a problem in the structure, solving things with technology felt like a better fit for me than design. I studied for certifications and built personal projects, and I'm now in a KT Cloud training program to gain experience designing infrastructure as part of a team.",
+      ko: "UX 디자인을 전공하던 중, 화면을 설계하는 일보다 그 화면이 어떤 구조 위에서 돌아가는지에 더 관심이 생겨 인프라 공부를 시작했습니다. 사용자가 느끼는 편의성은 기술로도 해결할 수 있고, 문제의 원인을 구조에서 찾는 걸 좋아하는 저에게는 디자인보다 기술로 해결하는 일이 더 잘 맞는다고 생각했습니다. 자격증을 취득하며 개인 프로젝트로 공부했고, 지금은 팀 단위로 인프라를 설계하는 경험을 쌓기 위해 KT Cloud 교육과정에 참여하고 있습니다.",
     },
     {
       en: "I use AI for writing and reviewing code in projects, and for repetitive tasks day to day. I try different tools and approaches in each project to find a better way of working. To use AI well, I think you have to be able to check whether its output is correct and efficient. So I verify AI output against the official documentation before using it, and I keep studying fundamentals like networking and operating systems.",
@@ -18,36 +18,39 @@ const ABOUT = {
     },
   ],
 
-  // Hobby cards. `image`: cover image path, 16:10 (e.g. 1600x1000), fills the card. Until then `tone` colors a gradient.
+  // Hobby cards. `image`: one cover, or `images`: up to ~3 covers that cycle on click. 16:10 (1200x750), fills the card.
+// Without an image, `tone` colors a gradient.
   hobbiesTitle: { en: "Beyond the code", ko: "취미" },
   hobbies: [
     {
       key: "gym",
-      image: "/assets/hobbies/gym.jpg",
+      image: "assets/hobbies/gym.jpg",
       tone: "#0ab68b",
       title: { en: "Gym", ko: "운동" },
       body: {
-        en: "I started working out in the mornings about two years ago. Starting the day with exercise makes the morning feel longer and fresher.",
-        ko: "아침 운동을 시작한 지 2년 정도 되었습니다. 하루를 운동으로 시작하면 아침을 길고 상쾌하게 쓸 수 있어서 좋습니다.",
+        en: "I've been working out in the mornings for about two years. Getting it done early gives me more of the morning, so I've stuck with it.",
+        ko: "아침 운동을 한 지 2년 정도 되었습니다. 운동을 먼저 하고 나면 오전을 길게 쓸 수 있어서 꾸준히 이어가고 있습니다.",
       },
     },
     {
-      key: "walking",
-      image: null,
-      tone: "#6b8f3a",
-      title: { en: "Walking around", ko: "산책" },
+      key: "travel",
+      images: ["assets/hobbies/travel-2.jpg", "assets/hobbies/travel-1.jpg"],
+      tone: "#3f7fb5",
+      title: { en: "Travel", ko: "여행" },
       body: {
-        en: "I really enjoy short walks. On weekends I head downtown with friends to shop or try new cafés and restaurants.",
-        ko: "짧은 산책을 정말 좋아합니다. 주말에는 친구와 시내에 나가 쇼핑을 하거나 새로운 카페와 식당에 가는 걸 좋아합니다.",
+        en: "I love traveling somewhere new. I'd rather wander the side streets and soak up the local vibe than hit the famous tourist spots.",
+        ko: "새로운 곳으로 여행 가는 걸 좋아합니다. 유명한 관광지보다는 동네 골목을 걸어 다니며 분위기를 느끼는 걸 더 좋아합니다.",
       },
-      stat: { label: { en: "Average steps a day", ko: "하루 평균 걸음 수" }, value: "[00,000]" },
     },
     {
       key: "coffee",
-      image: null,
+      images: ["assets/hobbies/brunch-1.jpg", "assets/hobbies/brunch-2.jpg", "assets/hobbies/brunch-3.jpg"],
       tone: "#9a6a3f",
-      title: { en: "Café hopping", ko: "카페" },
-      body: { en: "I love coffee, so I try all kinds of beans. I often go to espresso bars.", ko: "커피를 정말 좋아해서 다양한 원두를 시도해 봅니다. 에스프레소 바에도 자주 갑니다." },
+      title: { en: "Brunch & coffee", ko: "카페" },
+      body: {
+        en: "I love coffee, so I'm always trying new beans, and I end up at espresso bars a lot. On weekends I often go café-hopping or out for brunch with friends.",
+        ko: "커피를 정말 좋아해서 다양한 원두를 시도해 보고, 에스프레소 바에도 자주 갑니다. 주말에는 종종 친구와 새로운 카페를 찾아다니며 브런치 투어를 합니다.",
+      },
     },
     {
       key: "languages",
