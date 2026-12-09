@@ -1619,6 +1619,7 @@ html:has(.built-banner) { scroll-padding-top: calc(var(--header-h) + var(--banne
   box-shadow: var(--shadow);
   overflow: hidden;
 }
+.slides-viewer:focus { outline: none; }
 .slides-viewer::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
 .slides-viewer[open] { display: flex; flex-direction: column; animation: modal-in 0.3s var(--ease); }
 .slides-bar {
