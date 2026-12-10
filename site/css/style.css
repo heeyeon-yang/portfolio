@@ -352,7 +352,14 @@ main { padding-top: var(--header-h); }
   font-size: 12px;
   font-weight: 600;
   color: var(--accent-text);
-  background: var(--accent-soft);
+  /* satin: soft light and dark bands of the accent, drifting slowly */
+  background: linear-gradient(115deg,
+    color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 22%, transparent) 28%,
+    color-mix(in srgb, var(--accent) 9%, transparent) 55%,
+    color-mix(in srgb, var(--accent) 19%, transparent) 80%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 100%) 0% 50% / 300% 100%;
+  animation: satin-drift 7s ease-in-out infinite alternate;
   padding: 2px 8px;
   border-radius: 99px;
   flex-shrink: 0;
@@ -1519,6 +1526,13 @@ html:has(.built-banner) { --stick-top: calc(var(--header-h) + var(--banner-h) + 
   z-index: -1;
 }
 .fx-ctaFill .btn-fill:hover::before { transform: scale(1); }
+/* Satin fill: the hover circle uses the same drifting tiffany sheen as the selected filter buttons */
+.fx-ctaFill .btn-fill::before {
+  background: linear-gradient(115deg, #4fd6d9 0%, #72e0e0 20%, #4fd6d9 40%, #49d3d7 55%, #7ae3e2 72%, #4fd6d9 100%) 0% 50% / 300% 100%;
+  animation: satin-drift 7s ease-in-out infinite alternate;
+}
+.fx-ctaFill .btn-fill:hover { color: #0d0d0e; background-color: #4fd6d9; border-color: #4fd6d9; }
+@media (prefers-reduced-motion: reduce) { .fx-ctaFill .btn-fill::before { animation: none; } }
 
 .cta-arrow {
   display: inline-flex;
@@ -2054,7 +2068,7 @@ html.replay-open { overflow: hidden; }
 
 /* Intro resume button: same hover as the resume section's Download PDF button
    (green circle grows from the pointer, white text) */
-.intro-resume:hover { color: var(--bg); border-color: var(--accent); }
+.intro-resume:hover { color: #0d0d0e; border-color: #4fd6d9; }
 
 /* Mobile: hide the cross grid and the emoji set so the intro stays text-only */
 @media (max-width: 720px) {
@@ -2278,7 +2292,18 @@ html.replay-open { overflow: hidden; }
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
 }
-@media (prefers-reduced-motion: reduce) { :is(.filter-btn, .post-filter)[aria-pressed="true"] { animation: none; } }
+/* Same flat satin drift on the selected black (light) / white (dark) buttons, weaker than tiffany */
+.filter-btn[aria-pressed="true"]:not([data-group="type"]:is([data-key="main"], [data-key="side"])):not(.post-filter) {
+  background: linear-gradient(115deg,
+    var(--text) 0%,
+    color-mix(in srgb, var(--text) 91%, var(--bg)) 20%,
+    var(--text) 40%,
+    var(--text) 55%,
+    color-mix(in srgb, var(--text) 89%, var(--bg)) 72%,
+    var(--text) 100%) 0% 50% / 300% 100%;
+  animation: satin-drift 7s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) { :is(.filter-btn, .post-filter) { animation: none; } }
 .post-filter[aria-pressed="true"] { background: #4fd6d9; border-color: #4fd6d9; color: #0d0d0e; }
 [data-theme="dark"] .post-filter[aria-pressed="true"] { color: #0d0d0e; }
 .post-list { border-top: 1px solid var(--line); }
