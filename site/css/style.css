@@ -191,32 +191,24 @@ main { padding-top: var(--header-h); }
 .hbtn[data-tone="linkedin"] { --tone: rgba(10, 102, 194, 0.1); --tone-line: rgba(10, 102, 194, 0.15); --tone-on: #0a66c2; }
 [data-theme="dark"] .hbtn[data-tone="github"] { --tone: rgba(255, 255, 255, 0.12); --tone-line: rgba(255, 255, 255, 0.12); --tone-on: #fff; }
 [data-theme="dark"] .hbtn[data-tone="linkedin"] { --tone: rgba(10, 102, 194, 0.3); --tone-line: rgba(56, 145, 235, 0.18); --tone-on: #fff; }
-.hbtn[data-tone="mail"] { --tone: #4fd6d9; --tone-line: #4fd6d9; --tone-on: #000; }
+.hbtn[data-tone="mail"] { --tone: rgba(51, 65, 85, 0.08); --tone-line: rgba(51, 65, 85, 0.14); --tone-on: #334155; }
+[data-theme="dark"] .hbtn[data-tone="mail"] { --tone: rgba(203, 213, 225, 0.14); --tone-line: rgba(203, 213, 225, 0.16); --tone-on: #fff; }
 
-/* Email: hover/focus shows the address under the button; after a click it reads "Copied" for a moment */
-.mail-wrap { position: relative; display: inline-flex; }
-.mail-tip {
+/* Email: the label is a copy icon + the address; after a click it reads check + "Copied" for 2s */
+.mail-label { display: inline-flex; align-items: center; gap: 5px; }
+.mail-label svg { width: 13px; height: 13px; }
+.hbtn:is(:hover, :focus-visible, .copied) .mail-label { max-width: 180px; margin-left: 8px; opacity: 1; }
+.hbtn.copied { color: var(--tone-on); border-color: var(--tone-line); }
+.hbtn.copied .filled { height: 100%; }
+
+.sr-only {
   position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  padding: 5px 10px;
-  border-radius: 4px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 12px;
-  font-weight: 550;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  opacity: 0;
-  transform: translateY(-4px);
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s var(--ease);
-  z-index: 10;
-}
-.mail-tip.copied { background: #4fd6d9; color: #000; }
-.mail-wrap:has(.hbtn:is(:hover, :focus-visible)) .mail-tip,
-.mail-tip.copied { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .mail-tip { transition: none; transform: none; }
 }
 
 .lang-switch {
@@ -345,6 +337,7 @@ main { padding-top: var(--header-h); }
     font-size: 17px;
     border-bottom: 1px solid var(--line);
   }
+  /* Same look as the GitHub / LinkedIn items around it */
   .mobile-nav button.mobile-only-link {
     width: 100%;
     padding: 12px 0;
@@ -352,8 +345,8 @@ main { padding-top: var(--header-h); }
     font-size: 17px;
     color: inherit;
     text-align: left;
+    border-bottom: 1px solid var(--line);
   }
-  .mobile-nav button.mobile-only-link.copied { color: var(--accent-text); }
   .mobile-nav > :last-child { border-bottom: 0; }
 }
 

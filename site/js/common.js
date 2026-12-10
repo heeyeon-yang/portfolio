@@ -11,7 +11,11 @@ const ICONS = {
   linkedin:
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
   mail:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.4 2.5h19.2A2.4 2.4 0 0 1 24 4.9v14.2a2.4 2.4 0 0 1-2.4 2.4H2.4A2.4 2.4 0 0 1 0 19.1V4.9a2.4 2.4 0 0 1 2.4-2.4Zm19.2 5V5L12 11.2 2.4 5v2.5L12 13.7l9.6-6.2Z"/></svg>',
+  copy:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>',
+  check:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>',
   moon:
     '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z" fill="currentColor" fill-opacity=".18"/></svg>',
   sun:
@@ -60,18 +64,15 @@ function renderHeader() {
       </div>
       <div class="header-right">
         <div class="header-group">
+          <button class="hbtn" data-tone="mail" type="button" data-copy-email data-i18n-label="a11y.mail">
+            <span class="filled" aria-hidden="true"></span>${ICONS.mail}<span class="social-label mail-label" aria-hidden="true">${mailLabel()}</span>
+          </button>
           <a class="hbtn" data-tone="github" href="${LINKS.github}" target="_blank" rel="noopener" aria-label="GitHub">
             <span class="filled" aria-hidden="true"></span>${ICONS.github}<span class="social-label" aria-hidden="true">GitHub</span>
           </a>
           <a class="hbtn" data-tone="linkedin" href="${LINKS.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">
             <span class="filled" aria-hidden="true"></span>${ICONS.linkedin}<span class="social-label" aria-hidden="true">LinkedIn</span>
           </a>
-          <span class="mail-wrap">
-            <button class="hbtn" data-tone="mail" type="button" data-copy-email data-i18n-label="a11y.mail" aria-describedby="mail-tip">
-              <span class="filled" aria-hidden="true"></span>${ICONS.mail}<span class="social-label" aria-hidden="true" data-i18n="mail.label"></span>
-            </button>
-            <span class="mail-tip" id="mail-tip" role="status">${LINKS.email}</span>
-          </span>
         </div>
         <span class="header-divider" aria-hidden="true"></span>
         <div class="header-group">
@@ -82,6 +83,7 @@ function renderHeader() {
           </button>
           <button class="theme-btn" type="button" role="switch" data-i18n-label="a11y.theme">${ICONS.theme}</button>
         </div>
+        <span class="sr-only" id="mail-status" role="status"></span>
       </div>
     </div>
   `;
@@ -93,9 +95,9 @@ function renderHeader() {
     <a href="about.html" data-i18n="nav.about"></a>
     <a href="projects.html" data-i18n="nav.projects"></a>
     <a href="experience.html" data-i18n="nav.experience"></a>
+    <button class="mobile-only-link" type="button" data-copy-email>${LINKS.email}</button>
     <a class="mobile-only-link" href="${LINKS.github}" target="_blank" rel="noopener">GitHub</a>
     <a class="mobile-only-link" href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
-    <button class="mobile-only-link" type="button" data-copy-email>${LINKS.email}</button>
   `;
   el.after(mobile);
 
@@ -174,18 +176,27 @@ async function copyText(text) {
   }
 }
 
-let mailTipTimer;
+// Header label: copy icon + address, so hovering already says what a click does
+function mailLabel() {
+  return `${ICONS.copy}<span>${LINKS.email}</span>`;
+}
+
+let mailTimer;
 async function copyEmail(btn) {
   if (!(await copyText(LINKS.email))) return;
-  // Header button: the tooltip under it turns into the toast. Mobile menu: the item's own text does.
-  const tip = btn.closest(".mail-wrap") ? document.getElementById("mail-tip") : btn;
-  clearTimeout(mailTipTimer);
-  tip.textContent = t("mail.copied");
-  tip.classList.add("copied");
-  mailTipTimer = setTimeout(() => {
-    tip.textContent = LINKS.email;
-    tip.classList.remove("copied");
-  }, 1800);
+  // Header button: its expanding label turns into check + "Copied". Mobile menu: the item's own text does.
+  const header = btn.classList.contains("hbtn");
+  const label = header ? btn.querySelector(".mail-label") : btn;
+  const status = document.getElementById("mail-status");
+  clearTimeout(mailTimer);
+  label.innerHTML = header ? `${ICONS.check}<span>${t("mail.copied")}</span>` : t("mail.copied");
+  btn.classList.add("copied");
+  if (status) status.textContent = t("mail.copied");
+  mailTimer = setTimeout(() => {
+    label.innerHTML = header ? mailLabel() : LINKS.email;
+    btn.classList.remove("copied");
+    if (status) status.textContent = "";
+  }, 2000);
 }
 
 /* ---------- Theme ---------- */
