@@ -1068,9 +1068,9 @@ html.scrolled .built-banner .pill { font-size: 12px; padding: 2px 12px; }
 }
 .filter-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .filter-btn[data-group="type"]:is([data-key="main"], [data-key="side"])[aria-pressed="true"] {
-  background: var(--accent-text);
-  border-color: var(--accent-text);
-  color: #fff;
+  background: #4fd6d9;
+  border-color: #4fd6d9;
+  color: #0d0d0e;
 }
 [data-theme="dark"] .filter-btn[data-group="type"]:is([data-key="main"], [data-key="side"])[aria-pressed="true"] { color: #0d0d0e; }
 
@@ -1745,7 +1745,7 @@ html:has(.built-banner) { scroll-padding-top: calc(var(--header-h) + var(--banne
   width: 0.95em;
   height: 0.95em;
   vertical-align: -0.1em;
-  background: url("../assets/emoji/wave.png") center / contain no-repeat;
+  background: url("../assets/emoji/wave-t1.png") center / contain no-repeat;
   transform-origin: 70% 80%;
 }
 .hero.settled .hero-greet::after { animation: hand-wave 1.6s ease-in-out 0.3s 1; }
@@ -1918,11 +1918,11 @@ html[lang="ko"] .intro-actions { order: 3; }
   width: 0.95em;
   height: 0.95em;
   vertical-align: -0.1em;
-  background: url("../assets/emoji/wave.png") center / contain no-repeat;
+  background: url("../assets/emoji/wave-t1.png") center / contain no-repeat;
   transform-origin: 70% 80%;
   animation: hand-wave-soft 2.8s ease-in-out 0.9s infinite;
 }
-.intro-greet::after { width: 1.3em; height: 1.3em; margin-left: 0.25em; vertical-align: -0.28em; }
+.intro-greet::after { width: 1.3em; height: 1.3em; margin-left: 0.25em; vertical-align: -0.17em; }
 @keyframes hand-wave-soft {
   /* two even waves, then rest */
   0%, 30%, 100% { transform: rotate(0); }
@@ -2258,13 +2258,29 @@ html.replay-open { overflow: hidden; }
   border-radius: 8px;
   flex-shrink: 0;
 }
-/* Light: gray / tiffany / pink. Dark: white / tiffany / pink (solid dark tints, light text) */
-.post-tag[data-tag="notes"] { background: #efeff0; color: #4a4a4f; }
-.post-tag[data-tag="troubleshooting"] { background: #dcf5f4; color: #007980; }
-.post-tag[data-tag="retro"] { background: #ffe2e8; color: #e5194f; }
-[data-theme="dark"] .post-tag[data-tag="notes"] { background: #2a2a2d; color: #f1f1f1; }
-[data-theme="dark"] .post-tag[data-tag="troubleshooting"] { background: #12393a; color: #7fe6e2; }
-[data-theme="dark"] .post-tag[data-tag="retro"] { background: #3d1f2a; color: #ffa3c0; }
+/* Post tags (on each post). Light: gray / tiffany / pink. Dark: light gray / tiffany / pink */
+.post-tag[data-tag="notes"] { background-color: #f1f2f4; color: #3d3f45; }
+.post-tag[data-tag="troubleshooting"] { background-color: #d5f4f8; color: #007d8c; }
+.post-tag[data-tag="retro"] { background-color: #ffe3ea; color: #e5194f; }
+[data-theme="dark"] .post-tag[data-tag="notes"] { background-color: #3a3a40; color: #ffffff; }
+[data-theme="dark"] .post-tag[data-tag="troubleshooting"] { background-color: #0f4b55; color: #8beef5; }
+[data-theme="dark"] .post-tag[data-tag="retro"] { background-color: #4a2232; color: #ffb0c8; }
+
+/* Writing filter reuses .filter-btn (Projects page); selected = accent fill like Main/Side */
+.post-filters { margin: 0 0 24px; }
+/* Trial: satin sheen that is always on — soft light bands drifting slowly across the selected tiffany buttons */
+:is(.filter-btn[data-group="type"]:is([data-key="main"], [data-key="side"]), .post-filter)[aria-pressed="true"] {
+  background: linear-gradient(115deg, #4fd6d9 0%, #72e0e0 20%, #4fd6d9 40%, #49d3d7 55%, #7ae3e2 72%, #4fd6d9 100%) 0% 50% / 300% 100%;
+  border-color: #4fd6d9;
+  animation: satin-drift 7s ease-in-out infinite alternate;
+}
+@keyframes satin-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.filter-btn, .post-filter)[aria-pressed="true"] { animation: none; } }
+.post-filter[aria-pressed="true"] { background: #4fd6d9; border-color: #4fd6d9; color: #0d0d0e; }
+[data-theme="dark"] .post-filter[aria-pressed="true"] { color: #0d0d0e; }
 .post-list { border-top: 1px solid var(--line); }
 .post-empty { padding: 24px 0; color: var(--text-3); }
 .post-item a {

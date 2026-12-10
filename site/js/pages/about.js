@@ -2,6 +2,7 @@
 (function () {
   const TEXT = {
     empty: { en: "First posts are on the way.", ko: "첫 글을 준비하고 있습니다." },
+    all: { en: "All", ko: "전체" },
     close: { en: "Close", ko: "닫기" },
   };
   const say = (k) => pick(TEXT[k]);
@@ -210,10 +211,20 @@
   /* ---------- writing ---------- */
   const tagChip = (key) => `<span class="post-tag" data-tag="${key}">${pick(POST_TAGS[key])}</span>`;
 
+  // Filter chips: "All" is selected by default; chips are gray until selected (then tiffany).
+  let postFilter = "all";
+
   function writingHTML() {
-    const legend = Object.keys(POST_TAGS).map((k) => `<li>${tagChip(k)}</li>`).join("");
-    const items = POSTS.length
-      ? POSTS.map(
+    // Same pill buttons as the Projects filter: "All", a divider, then the tags.
+    const btn = (k, label) =>
+      `<button type="button" class="filter-btn post-filter" data-filter="${k}" aria-pressed="${k === postFilter}">${label}</button>`;
+    const chips =
+      btn("all", say("all")) +
+      `<span class="filter-divider" aria-hidden="true"></span>` +
+      `<div class="filter-group" role="group">${Object.keys(POST_TAGS).map((k) => btn(k, pick(POST_TAGS[k]))).join("")}</div>`;
+    const shown = POSTS.filter((p) => postFilter === "all" || p.tag === postFilter);
+    const items = shown.length
+      ? shown.map(
           (p) => `
         <li class="post-item">
           <a href="${p.url || "#"}">
@@ -224,7 +235,7 @@
         </li>`
         ).join("")
       : `<li class="post-empty">${say("empty")}</li>`;
-    return `<ul class="post-legend">${legend}</ul><ul class="post-list">${items}</ul>`;
+    return `<div class="filter-bar post-filters">${chips}</div><ul class="post-list">${items}</ul>`;
   }
 
   /* ---------- wiring ---------- */
@@ -247,6 +258,12 @@
   });
   document.addEventListener("langchange", render);
   document.addEventListener("click", (e) => {
+    const filter = e.target.closest("[data-filter]");
+    if (filter) {
+      postFilter = filter.dataset.filter;
+      document.getElementById("writing").innerHTML = writingHTML();
+      return;
+    }
     const arrow = e.target.closest("[data-rail]");
     if (arrow) return rail.step(arrow.dataset.rail === "next" ? 1 : -1);
     const card = e.target.closest(".hobby-card");
