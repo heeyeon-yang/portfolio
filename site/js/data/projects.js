@@ -559,7 +559,7 @@ const PROJECTS = [
     ],
     tags: ["Prometheus", "Grafana", "Istio", "Kiali", "NAT Instance"],
     stack: ["Prometheus", "Grafana", "Lambda", "SNS"],
-    tint: "#e6522c",
+    tint: "#f46800",
     flow: [{ icon: "prometheus", label: "Prometheus" }, { icon: "grafana", label: "Grafana" }, { icon: "lambda", label: "Alert" }],
     diagram: null,
     figure: null,
