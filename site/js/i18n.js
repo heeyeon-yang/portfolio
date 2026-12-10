@@ -74,6 +74,9 @@ const UI_TEXT = {
   "a11y.menu": { en: "Open menu", ko: "메뉴 열기" },
   "a11y.theme": { en: "Toggle dark mode", ko: "다크 모드 전환" },
   "a11y.lang": { en: "한국어로 보기", ko: "View in English" },
+  "a11y.mail": { en: "Copy email address", ko: "이메일 주소 복사" },
+  "mail.label": { en: "Email", ko: "이메일" },
+  "mail.copied": { en: "Copied", ko: "복사됐어요" },
 };
 
 const LANG_KEY = "lang";

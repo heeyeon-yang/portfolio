@@ -191,6 +191,33 @@ main { padding-top: var(--header-h); }
 .hbtn[data-tone="linkedin"] { --tone: rgba(10, 102, 194, 0.1); --tone-line: rgba(10, 102, 194, 0.15); --tone-on: #0a66c2; }
 [data-theme="dark"] .hbtn[data-tone="github"] { --tone: rgba(255, 255, 255, 0.12); --tone-line: rgba(255, 255, 255, 0.12); --tone-on: #fff; }
 [data-theme="dark"] .hbtn[data-tone="linkedin"] { --tone: rgba(10, 102, 194, 0.3); --tone-line: rgba(56, 145, 235, 0.18); --tone-on: #fff; }
+.hbtn[data-tone="mail"] { --tone: #4fd6d9; --tone-line: #4fd6d9; --tone-on: #000; }
+
+/* Email: hover/focus shows the address under the button; after a click it reads "Copied" for a moment */
+.mail-wrap { position: relative; display: inline-flex; }
+.mail-tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+  z-index: 10;
+}
+.mail-tip.copied { background: #4fd6d9; color: #000; }
+.mail-wrap:has(.hbtn:is(:hover, :focus-visible)) .mail-tip,
+.mail-tip.copied { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mail-tip { transition: none; transform: none; }
+}
 
 .lang-switch {
   position: relative;
@@ -318,7 +345,16 @@ main { padding-top: var(--header-h); }
     font-size: 17px;
     border-bottom: 1px solid var(--line);
   }
-  .mobile-nav a:last-child { border-bottom: 0; }
+  .mobile-nav button.mobile-only-link {
+    width: 100%;
+    padding: 12px 0;
+    font: inherit;
+    font-size: 17px;
+    color: inherit;
+    text-align: left;
+  }
+  .mobile-nav button.mobile-only-link.copied { color: var(--accent-text); }
+  .mobile-nav > :last-child { border-bottom: 0; }
 }
 
 /* ==========================================================
@@ -402,6 +438,7 @@ html.scrolled .built-banner { height: var(--banner-h); margin-bottom: 0; }
 .built-banner button:hover .more { color: var(--accent-text); }
 @media (prefers-reduced-motion: reduce) {
   .live-dot::after { animation: none; }
+  .built-banner .pill { animation: none; }
 }
 main:has(> .built-banner) { display: flex; flex-direction: column; }
 html.scrolled .built-banner button { font-size: 13px; }
