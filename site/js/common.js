@@ -176,9 +176,9 @@ async function copyText(text) {
   }
 }
 
-// Header label: copy icon + address, so hovering already says what a click does
+// Header label: address + copy icon, so hovering already says what a click does
 function mailLabel() {
-  return `${ICONS.copy}<span>${LINKS.email}</span>`;
+  return `<span>${LINKS.email}</span>${ICONS.copy}`;
 }
 
 let mailTimer;
@@ -189,7 +189,7 @@ async function copyEmail(btn) {
   const label = header ? btn.querySelector(".mail-label") : btn;
   const status = document.getElementById("mail-status");
   clearTimeout(mailTimer);
-  label.innerHTML = header ? `${ICONS.check}<span>${t("mail.copied")}</span>` : t("mail.copied");
+  label.innerHTML = header ? `<span>${t("mail.copied")}</span>${ICONS.check}` : t("mail.copied");
   btn.classList.add("copied");
   if (status) status.textContent = t("mail.copied");
   mailTimer = setTimeout(() => {

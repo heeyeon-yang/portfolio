@@ -194,7 +194,7 @@ main { padding-top: var(--header-h); }
 .hbtn[data-tone="mail"] { --tone: rgba(51, 65, 85, 0.08); --tone-line: rgba(51, 65, 85, 0.14); --tone-on: #334155; }
 [data-theme="dark"] .hbtn[data-tone="mail"] { --tone: rgba(203, 213, 225, 0.14); --tone-line: rgba(203, 213, 225, 0.16); --tone-on: #fff; }
 
-/* Email: the label is a copy icon + the address; after a click it reads check + "Copied" for 2s */
+/* Email: the label is the address + a copy icon; after a click it reads "Copied" + check for 2s */
 .mail-label { display: inline-flex; align-items: center; gap: 5px; }
 .mail-label svg { width: 13px; height: 13px; }
 .hbtn:is(:hover, :focus-visible, .copied) .mail-label { max-width: 180px; margin-left: 8px; opacity: 1; }
