@@ -12,8 +12,8 @@ import pytest
 pytestmark = pytest.mark.smoke
 
 API_URL = os.environ.get("API_URL", "").rstrip("/")
-ORIGIN = "https://heeyeon-yang.cloud"
-ORIGINS = [ORIGIN, "https://www.heeyeon-yang.cloud"]
+ORIGIN = "https://heeyeonyang.com"
+ORIGINS = [ORIGIN, "https://www.heeyeonyang.com"]
 
 
 @pytest.fixture(autouse=True)

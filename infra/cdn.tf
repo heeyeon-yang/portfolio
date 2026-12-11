@@ -12,6 +12,18 @@ resource "aws_acm_certificate" "site" {
   }
 }
 
+# The site moved to heeyeonyang.com (2026-12). Its hosted zone, certificate and
+# apex/www alias records were made in the console. They are read here, not managed:
+# the CI role may only change records in the old zone, and widening it means a
+# local apply of github.tf. The old heeyeon-yang.cloud zone and certificate below
+# stay as they are until that cleanup.
+data "aws_acm_certificate" "site_new" {
+  provider    = aws.us_east_1
+  domain      = "heeyeonyang.com"
+  statuses    = ["ISSUED"]
+  most_recent = true
+}
+
 # ---------- CloudFront ----------
 
 resource "aws_cloudfront_origin_access_control" "site" {
@@ -28,7 +40,7 @@ locals {
 
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
-  aliases             = ["heeyeon-yang.cloud", "www.heeyeon-yang.cloud"]
+  aliases             = ["heeyeonyang.com", "www.heeyeonyang.com"]
   default_root_object = "index.html"
   http_version        = "http2"
   is_ipv6_enabled     = true
@@ -56,7 +68,7 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate.site.arn
+    acm_certificate_arn      = data.aws_acm_certificate.site_new.arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.3_2025"
   }
