@@ -12,18 +12,6 @@ resource "aws_acm_certificate" "site" {
   }
 }
 
-# The site moved to heeyeonyang.com (2026-12). Its hosted zone, certificate and
-# apex/www alias records were made in the console. They are read here, not managed:
-# the CI role may only change records in the old zone, and widening it means a
-# local apply of github.tf. The old heeyeon-yang.cloud zone and certificate below
-# stay as they are until that cleanup.
-data "aws_acm_certificate" "site_new" {
-  provider    = aws.us_east_1
-  domain      = "heeyeonyang.com"
-  statuses    = ["ISSUED"]
-  most_recent = true
-}
-
 # ---------- CloudFront ----------
 
 resource "aws_cloudfront_origin_access_control" "site" {
@@ -68,13 +56,22 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    acm_certificate_arn      = data.aws_acm_certificate.site_new.arn
+    acm_certificate_arn      = aws_acm_certificate.site.arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.3_2025"
   }
 
   tags = {
     Name = "heeyeon-portfolio-distribution"
+  }
+
+  # The site moved to heeyeonyang.com (2026-12). Its hosted zone, certificate and
+  # alias records were made in the console, and the console owns the aliases and
+  # certificate here. Taking them back into Terraform means widening the CI role's
+  # DNS scope in github.tf, which needs a local apply. Until then the old
+  # heeyeon-yang.cloud zone and certificate below stay as they are.
+  lifecycle {
+    ignore_changes = [aliases, viewer_certificate]
   }
 }
 
