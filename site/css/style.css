@@ -1833,16 +1833,16 @@ html:has(.built-banner) { scroll-padding-top: calc(var(--header-h) + var(--banne
   position: relative;
   isolation: isolate;
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* text sits higher; spare height goes below the metrics row */
   min-height: min(820px, calc(100svh - var(--header-h) - var(--banner-h)));
-  padding: 128px 0 72px;
+  padding: 112px 0 72px;
 }
 .intro-hero { position: relative; }
 .intro-grid {
   position: absolute;
   z-index: -1;
-  top: -56px;
-  bottom: -64px;
+  top: -104px; /* one more row of crosses above the greeting */
+  bottom: -104px; /* reaches the divider (matches .intro-meta margin-top) */
   left: calc(34% + 144px); /* three crosses further right */
   right: 0;
   pointer-events: none;
@@ -1901,7 +1901,7 @@ html:has(.built-banner) { scroll-padding-top: calc(var(--header-h) + var(--banne
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 28px 56px;
-  margin-top: 64px;
+  margin-top: 104px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }
