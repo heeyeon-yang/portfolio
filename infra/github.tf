@@ -196,7 +196,9 @@ data "aws_iam_policy_document" "gha_terraform" {
   statement {
     sid       = "Dns"
     actions   = ["route53:ChangeResourceRecordSets", "route53:ChangeTagsForResource"]
-    resources = [aws_route53_zone.site.arn]
+    # Old heeyeon-yang.cloud zone, kept as a literal so this policy (local apply only)
+    # does not change. Point it at the new zone on the next local apply, or drop it.
+    resources = ["arn:aws:route53:::hostedzone/Z0133727V2WL2YHTKCOR"]
   }
 
   statement {

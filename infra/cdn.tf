@@ -1,17 +1,3 @@
-# ---------- Certificate (us-east-1, required by CloudFront) ----------
-
-resource "aws_acm_certificate" "site" {
-  provider                  = aws.us_east_1
-  domain_name               = "heeyeon-yang.cloud"
-  subject_alternative_names = ["*.heeyeon-yang.cloud", "heeyeon-yang.cloud"]
-  validation_method         = "DNS"
-  key_algorithm             = "RSA_2048"
-
-  lifecycle {
-    create_before_destroy = true
-  }
-}
-
 # ---------- CloudFront ----------
 
 resource "aws_cloudfront_origin_access_control" "site" {
@@ -56,7 +42,8 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate.site.arn
+    # Ignored (see lifecycle below): the console sets the heeyeonyang.com certificate.
+    acm_certificate_arn      = "arn:aws:acm:us-east-1:808025931283:certificate/adc6537c-f8dc-4c54-8ae0-f17172731a9c"
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.3_2025"
   }
@@ -67,9 +54,7 @@ resource "aws_cloudfront_distribution" "site" {
 
   # The site moved to heeyeonyang.com (2026-12). Its hosted zone, certificate and
   # alias records were made in the console, and the console owns the aliases and
-  # certificate here. Taking them back into Terraform means widening the CI role's
-  # DNS scope in github.tf, which needs a local apply. Until then the old
-  # heeyeon-yang.cloud zone and certificate below stay as they are.
+  # certificate here.
   lifecycle {
     ignore_changes = [aliases, viewer_certificate]
   }
@@ -93,52 +78,42 @@ resource "aws_s3_bucket_policy" "site" {
   })
 }
 
-# ---------- Route 53 ----------
+# ---------- Old domain (heeyeon-yang.cloud) ----------
+# The site moved to heeyeonyang.com. The old zone, its records and the old
+# certificate are dropped from state without being destroyed here (the CI role
+# may not delete zones or certificates); they are deleted in the console.
 
-resource "aws_route53_zone" "site" {
-  name    = "heeyeon-yang.cloud"
-  comment = ""
-}
-
-locals {
-  # The apex and wildcard names share one validation record.
-  cert_validation = one(distinct([
-    for o in aws_acm_certificate.site.domain_validation_options : {
-      name   = o.resource_record_name
-      type   = o.resource_record_type
-      record = o.resource_record_value
-    }
-  ]))
-}
-
-resource "aws_route53_record" "cert_validation" {
-  zone_id = aws_route53_zone.site.zone_id
-  name    = local.cert_validation.name
-  type    = local.cert_validation.type
-  ttl     = 300
-  records = [local.cert_validation.record]
-}
-
-resource "aws_route53_record" "apex" {
-  zone_id = aws_route53_zone.site.zone_id
-  name    = "heeyeon-yang.cloud"
-  type    = "A"
-
-  alias {
-    name                   = aws_cloudfront_distribution.site.domain_name
-    zone_id                = aws_cloudfront_distribution.site.hosted_zone_id
-    evaluate_target_health = false
+removed {
+  from = aws_acm_certificate.site
+  lifecycle {
+    destroy = false
   }
 }
 
-resource "aws_route53_record" "www" {
-  zone_id = aws_route53_zone.site.zone_id
-  name    = "www.heeyeon-yang.cloud"
-  type    = "A"
+removed {
+  from = aws_route53_zone.site
+  lifecycle {
+    destroy = false
+  }
+}
 
-  alias {
-    name                   = aws_cloudfront_distribution.site.domain_name
-    zone_id                = aws_cloudfront_distribution.site.hosted_zone_id
-    evaluate_target_health = false
+removed {
+  from = aws_route53_record.cert_validation
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = aws_route53_record.apex
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = aws_route53_record.www
+  lifecycle {
+    destroy = false
   }
 }
