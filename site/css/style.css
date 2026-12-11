@@ -1942,6 +1942,24 @@ html[lang="ko"] .intro-name { order: 2; }
 html[lang="ko"] .intro-actions { order: 3; }
 .intro-name-accent { color: var(--accent-text); }
 :root:not([data-theme="dark"]) .intro-name-accent { color: #00a4b4; }
+/* Gem sheen on the KO name: same slow satin drift as the tiffany buttons, but with crisp
+   facet-like bands clipped to the letters (no glow, no blur) */
+.intro-name-accent {
+  --gem-base: #00a4b4;
+  --gem-hi: #1cbcc8;
+  background: linear-gradient(115deg,
+      var(--gem-base) 0%, var(--gem-base) 42%, var(--gem-hi) 50%, var(--gem-base) 58%, var(--gem-base) 100%)
+    0% 50% / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: satin-drift 16s ease-in-out infinite alternate;
+}
+:root[data-theme="dark"] .intro-name-accent {
+  --gem-base: #4fdbe0;
+  --gem-hi: #86eef1;
+}
+@media (prefers-reduced-motion: reduce) { .intro-name-accent { animation: none; } }
 @media (max-width: 600px) {
   html[lang="ko"] :is(.intro-title, .intro-name) { font-size: clamp(24px, 7vw, 34px); }
 }
